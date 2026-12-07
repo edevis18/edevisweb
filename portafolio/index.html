@@ -24,8 +24,8 @@
   <meta name="twitter:description" content="Una selección de proyectos web, landing pages y experiencias digitales en los que he trabajado.">
   <meta name="twitter:image" content="https://edevisraga.com/assets/images/og-edevis-raga-2026.webp">
   
-  <link rel="preload" href="../assets/css/styles.css?v=203c0110" as="style">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=203c0110">
+  <link rel="preload" href="../assets/css/styles.css?v=20261207-nav" as="style">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207-nav">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://edevisraga.com/#website","url":"https://edevisraga.com/","name":"Edevis Raga","inLanguage":"es"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://edevisraga.com/#person","name":"Edevis Raga","url":"https://edevisraga.com/","image":"https://edevisraga.com/assets/images/edevis-raga-hero.webp","jobTitle":"Programador y asesor de marca","knowsAbout":["Desarrollo web","Landing pages","Branding","Marketing digital","Optimización de conversión"],"sameAs":["https://www.instagram.com/edevisr","https://www.facebook.com/edevisr","https://www.behance.net/edevis18a165"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Proyectos de Edevis Raga","url":"https://edevisraga.com/portafolio/"}</script>
@@ -39,63 +39,33 @@
         <img src="../assets/images/brand-mark-purple.webp" width="92" height="48" alt="" decoding="async">
         <span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span>
       </a>
-      <nav class="desktop-nav" aria-label="Navegación principal"><div class="nav-item">
-      <a href="../">Inicio</a>
-      
-    </div><div class="nav-item">
-      <a href="../sobre-mi/">Sobre mí</a>
-      
-    </div><div class="nav-item">
-      <a href="../#servicios">Servicios</a>
-      
-    </div><div class="nav-item">
-      <a href="../portafolio/">Proyectos</a>
-      
-    </div><div class="nav-item has-dropdown">
-      <a href="../cursos-gratis/" aria-haspopup="true">Cursos Gratis<span class="chevron">⌄</span></a>
-      <div class="nav-dropdown" role="menu"><a href="../cursos-gratis/chatgpt/" role="menuitem">Curso ChatGPT</a><a href="../cursos-gratis/html-basico/" role="menuitem">Curso HTML Básico</a></div>
-    </div><div class="nav-item has-dropdown">
-      <a href="../servicios-adicionales/" aria-haspopup="true">Servicios Adicionales<span class="chevron">⌄</span></a>
-      <div class="nav-dropdown" role="menu"><a href="../servicios-adicionales/diseno-grafico/" role="menuitem">Diseño Gráfico</a><a href="../servicios-adicionales/anuncios-ads/" role="menuitem">Anuncios Ads</a><a href="../servicios-adicionales/publicidad-digital/" role="menuitem">Publicidad Digital</a><a href="../servicios-adicionales/music-manager/" role="menuitem">Music Manager</a></div>
-    </div><div class="nav-item">
-      <a href="../blog/">Blog</a>
-      
-    </div></nav>
-      <a class="button button-small header-cta" href="../contacto/">Hablemos</a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><details class="nav-item nav-section" data-nav-section>
+      <summary>Servicios<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../#servicios">Ver todos los servicios</a><a href="../landing-pages/">Landing pages</a><a href="../servicios-adicionales/diseno-grafico/">Diseño Gráfico</a><a href="../servicios-adicionales/anuncios-ads/">Anuncios Ads</a><a href="../servicios-adicionales/publicidad-digital/">Publicidad Digital</a><a href="../servicios-adicionales/music-manager/">Music Manager</a><a href="../servicios-adicionales/">Servicios adicionales</a></div>
+    </details><div class="nav-item"><a href="../precios-landing-page/">Precios</a></div><div class="nav-item"><a href="../portafolio/" aria-current="page">Proyectos</a></div><div class="nav-item"><a href="../blog/">Blog</a></div><details class="nav-item nav-section" data-nav-section>
+      <summary>Cursos Gratis<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../cursos-gratis/">Ver todos los cursos</a><a href="../cursos-gratis/chatgpt/">Curso ChatGPT</a><a href="../cursos-gratis/html-basico/">Curso HTML Básico</a></div>
+    </details><div class="nav-item"><a href="../sobre-mi/">Sobre mí</a></div></nav>
+      <a class="button button-small header-cta" href="../contacto/">Contacto</a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span></span><span></span><span></span>
+        <i aria-hidden="true"><span></span><span></span><span></span></i><strong>Menú</strong>
       </button>
     </div>
   </header>
   <div class="menu-overlay" data-menu-overlay></div>
-  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú principal" aria-hidden="true" inert data-mobile-menu>
     <div class="mobile-menu-head">
       <a class="brand" href="../"><img src="../assets/images/brand-mark-purple.webp" width="82" height="43" alt=""><span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span></a>
       <button type="button" class="menu-close" aria-label="Cerrar menú" data-menu-close>×</button>
     </div>
-    <nav aria-label="Navegación móvil"><div class="nav-item">
-      <a href="../">Inicio</a>
-      
-    </div><div class="nav-item">
-      <a href="../sobre-mi/">Sobre mí</a>
-      
-    </div><div class="nav-item">
-      <a href="../#servicios">Servicios</a>
-      
-    </div><div class="nav-item">
-      <a href="../portafolio/">Proyectos</a>
-      
-    </div><div class="nav-item has-dropdown">
-      <a href="../cursos-gratis/" aria-haspopup="true">Cursos Gratis</a>
-      <div class="nav-dropdown" role="menu"><a href="../cursos-gratis/chatgpt/" role="menuitem">Curso ChatGPT</a><a href="../cursos-gratis/html-basico/" role="menuitem">Curso HTML Básico</a></div>
-    </div><div class="nav-item has-dropdown">
-      <a href="../servicios-adicionales/" aria-haspopup="true">Servicios Adicionales</a>
-      <div class="nav-dropdown" role="menu"><a href="../servicios-adicionales/diseno-grafico/" role="menuitem">Diseño Gráfico</a><a href="../servicios-adicionales/anuncios-ads/" role="menuitem">Anuncios Ads</a><a href="../servicios-adicionales/publicidad-digital/" role="menuitem">Publicidad Digital</a><a href="../servicios-adicionales/music-manager/" role="menuitem">Music Manager</a></div>
-    </div><div class="nav-item">
-      <a href="../blog/">Blog</a>
-      
-    </div></nav>
-    <a class="button mobile-menu-cta" href="../contacto/">Hablemos <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <nav aria-label="Navegación móvil"><div class="nav-item"><a href="../">Inicio</a></div><details class="nav-item nav-section" data-nav-section>
+      <summary>Servicios<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../#servicios">Ver todos los servicios</a><a href="../landing-pages/">Landing pages</a><a href="../servicios-adicionales/diseno-grafico/">Diseño Gráfico</a><a href="../servicios-adicionales/anuncios-ads/">Anuncios Ads</a><a href="../servicios-adicionales/publicidad-digital/">Publicidad Digital</a><a href="../servicios-adicionales/music-manager/">Music Manager</a><a href="../servicios-adicionales/">Servicios adicionales</a></div>
+    </details><div class="nav-item"><a href="../precios-landing-page/">Precios</a></div><div class="nav-item"><a href="../portafolio/" aria-current="page">Proyectos</a></div><div class="nav-item"><a href="../blog/">Blog</a></div><details class="nav-item nav-section" data-nav-section>
+      <summary>Cursos Gratis<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../cursos-gratis/">Ver todos los cursos</a><a href="../cursos-gratis/chatgpt/">Curso ChatGPT</a><a href="../cursos-gratis/html-basico/">Curso HTML Básico</a></div>
+    </details><div class="nav-item"><a href="../sobre-mi/">Sobre mí</a></div></nav>
+    <a class="button mobile-menu-cta" href="../contacto/">Contacto <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p>Trabajo de forma remota con clientes de cualquier parte del mundo</p>
   </aside>
   <main id="main-content"><nav class="breadcrumbs container" aria-label="Migas de pan"><ol><li><a href="../">Inicio</a></li><li><span aria-current="page">Proyectos</span></li></ol></nav><section class="inner-hero"><div class="container narrow reveal"><span class="eyebrow">Proyectos seleccionados</span><h1>Algunos proyectos en los que he trabajado</h1><p>No quiero llenar esta página con todo lo que he hecho. Prefiero mostrar una selección de trabajos que representan distintos retos de diseño, desarrollo, comunicación y conversión.</p></div></section><section class="section"><div class="container project-grid portfolio-grid"><article class="project-card reveal" id="dabar"><img src="../assets/images/project-dabar.webp" width="760" height="500" loading="eager" decoding="async" alt="Landing page de DABAR para la venta de ebooks cristianos"><div class="project-body"><span>Landing page para autores y ebooks</span><h2>DABAR — Editorial cristiana</h2><p>Estructura de venta para una colección editorial dirigida a la comunidad cristiana hispana, con checkout, medición y recorrido de conversión.</p><small>9 ventas confirmadas con una inversión inicial de 40 USD</small><div class="project-actions"><a class="button button-small" href="../casos-de-exito/dabar-landing-page-ebooks/">Ver caso de éxito <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="button button-small button-ghost" href="https://linktr.ee/dabar_ministerio" target="_blank" rel="noopener noreferrer">Visitar DABAR <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article><article class="project-card reveal" id="stageg"><img src="../assets/images/project-stageg.webp" width="760" height="500" loading="eager" decoding="async" alt="Diseño de landing page para StageG Photos"><div class="project-body"><span>Landing page para servicios de eventos</span><h2>StageG Photos</h2><p>Presentación profesional de servicios de photobooth con propuesta clara, galería visual y contacto directo para contrataciones.</p><small>Servicio presentado para el mercado de Houston</small><div class="project-actions"><a class="button button-small button-ghost" href="../contacto/">Consultar proyecto similar <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article><article class="project-card reveal" id="makrisystem"><img src="../assets/images/project-makri.webp" width="760" height="500" loading="lazy" decoding="async" alt="Proyecto web corporativo Makrisystem"><div class="project-body"><span>Web corporativa y captación B2B</span><h2>Makrisystem</h2><p>Presencia corporativa bilingüe para servicios de outsourcing, con arquitectura clara, confianza y formularios comerciales.</p><small>Propuesta dirigida a empresas de Norteamérica y Europa</small><div class="project-actions"><a class="button button-small button-ghost" href="https://makrisystem.com/" target="_blank" rel="noopener noreferrer">Visitar makrisystem.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article><article class="project-card reveal" id="futura"><img src="../assets/images/project-futurafm.webp" width="760" height="500" loading="lazy" decoding="async" alt="Proyecto web de Futura 104.7 FM"><div class="project-body"><span>Landing page para medio de comunicación</span><h2>Futura 104.7 FM</h2><p>Proyecto digital para una emisora con identidad visual, acceso a programación y presencia adaptable a dispositivos móviles.</p><small>Experiencia optimizada para audiencia móvil</small><div class="project-actions"><a class="button button-small button-ghost" href="https://futurafm.gob.ve/" target="_blank" rel="noopener noreferrer">Visitar futurafm.gob.ve <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article><article class="project-card reveal" id="vida-activa"><img src="../assets/images/project-vidaactiva.webp" width="760" height="500" loading="lazy" decoding="async" alt="Proyecto web Vida Activa para suplementos"><div class="project-body"><span>Landing page para productos de bienestar</span><h2>Vida Activa</h2><p>Presentación visual de suplementos y productos disponibles con enfoque directo en beneficios, confianza y contacto.</p><small>Catálogo visual orientado a conversión</small><div class="project-actions"><a class="button button-small button-ghost" href="https://vidaactiva.click/" target="_blank" rel="noopener noreferrer">Visitar vidaactiva.click <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article></div></section><section class="section"><div class="container"><div class="cta-panel reveal">
@@ -122,6 +92,6 @@
   </footer>
   <a class="floating-contact" href="https://wa.me/5804246538309?text=Hola%20Edevis%2C%20tengo%20un%20proyecto%20y%20quiero%20conversar%20contigo." target="_blank" rel="noopener noreferrer" aria-label="Conversar por WhatsApp" data-track="whatsapp-floating"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.7-5A7 7 0 0 1 3 12V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg><span>Hablemos</span></a>
   <button class="back-to-top" type="button" aria-label="Volver arriba" data-back-top>↑</button>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/main.js?v=20261207-nav" defer></script>
 </body>
 </html>

@@ -716,3 +716,69 @@ body small { font-size: 20px !important; line-height: 1.55; }
 @media (max-width: 480px) {
   .card-actions .button { width: 100%; }
 }
+
+/* Navigation disclosures behave identically with mouse, keyboard and touch. */
+.site-header .header-inner { gap: clamp(.5rem, 1.25vw, 1.25rem); }
+.desktop-nav { gap: .15rem; }
+.desktop-nav .nav-item > a, .desktop-nav .nav-section > summary {
+  padding: .6rem .55rem; white-space: nowrap; border-radius: 10px; line-height: 1.3;
+}
+.nav-section > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .3rem;
+  color: #44394a; font-size: 20px; font-weight: 400; cursor: pointer; list-style: none;
+}
+.nav-section > summary::-webkit-details-marker { display: none; }
+.nav-section > summary svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.nav-section[open] > summary svg { transform: rotate(180deg); }
+.nav-section[open] > summary, .nav-section.is-current > summary, .nav-section > summary:hover,
+.site-header .nav-item > a[aria-current="page"], .nav-panel a[aria-current="page"] { color: var(--primary); background: #f5eafa; }
+.nav-section:not([open]) > .nav-panel { display: none; }
+.desktop-nav .nav-panel {
+  position: absolute; top: calc(100% + .45rem); left: 0; z-index: 3;
+  width: max-content; max-width: min(320px, calc(100vw - 2rem)); padding: .45rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(55,24,68,.13);
+}
+.desktop-nav .nav-section:nth-last-child(-n+2) .nav-panel { left: auto; right: 0; }
+.nav-panel a { display: block; min-height: 44px; padding: .45rem .7rem; border-radius: 8px; font-size: 20px; line-height: 1.4; }
+.nav-panel a:hover { color: var(--primary); background: #faf6fc; }
+.site-header .header-cta { margin-left: 0; }
+.mobile-menu nav { gap: .2rem; }
+.mobile-menu .nav-item > a, .mobile-menu .nav-section > summary {
+  min-height: 48px; padding: .65rem .65rem; border: 0; border-radius: 9px; line-height: 1.35;
+}
+.mobile-menu .nav-panel { margin: .15rem .3rem .4rem .7rem; padding-left: .4rem; border-left: 2px solid #ecdcf5; }
+.mobile-menu .nav-item > a[aria-current="page"] { color: var(--primary); background: #f5eafa; }
+.site-header .menu-toggle { width: auto; min-height: 48px; padding: .45rem .65rem; align-items: center; gap: .5rem; }
+.menu-toggle i { display: block; width: 19px; }
+.menu-toggle strong { font-size: 1rem; font-weight: 400; line-height: 1.2; }
+.menu-toggle i span { margin: 4px 0; }
+@media (min-width: 1121px) {
+  .site-header .desktop-nav { display: flex; }
+  .site-header .header-cta { display: inline-flex; }
+  .site-header .menu-toggle { display: none; }
+}
+@media (max-width: 1120px) {
+  .site-header .desktop-nav, .site-header .header-cta { display: none; }
+  .site-header .menu-toggle { display: inline-flex; margin-left: auto; }
+}
+
+/* One primary action in each service card, aligned across the row. */
+#servicios { scroll-margin-top: 108px; }
+.brand-service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.4rem); }
+.brand-service-grid .feature-card { min-width: 0; padding: clamp(1rem, 1.85vw, 1.65rem); }
+.brand-service-grid .feature-card h3 { margin: .9rem 0 .6rem; }
+.brand-service-grid .feature-card p { margin: 0; }
+.brand-service-grid .card-actions { padding-top: 1.1rem; }
+.brand-service-grid .card-actions .button { width: 100%; min-height: 62px; padding: .4rem .65rem; justify-content: center; gap: .35rem; line-height: 1.15; box-shadow: none; }
+.brand-service-grid .card-actions .button:hover { box-shadow: 0 5px 16px rgba(116,7,184,.2); }
+.service-price-action { display: flex; justify-content: center; margin-top: 1.3rem; }
+.service-price-action .button { text-align: center; max-width: 100%; white-space: normal; line-height: 1.28; }
+.service-price-action .button svg { flex: 0 0 19px; }
+.article-card-body .card-actions .button, .personal-projects .card-actions .button { min-height: 52px; }
+@media (max-width: 1220px) {
+  .brand-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .brand-service-grid { grid-template-columns: minmax(0, 1fr); }
+}

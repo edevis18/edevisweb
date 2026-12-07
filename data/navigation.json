@@ -3,43 +3,21 @@
     {
       "label": "Inicio",
       "url": "/",
-      "icon": "home"
-    },
-    {
-      "label": "Sobre mí",
-      "url": "/sobre-mi/",
-      "icon": "user"
+      "icon": "home",
+      "mobileOnly": true
     },
     {
       "label": "Servicios",
       "url": "/#servicios",
-      "icon": "target"
-    },
-    {
-      "label": "Proyectos",
-      "url": "/portafolio/",
-      "icon": "briefcase"
-    },
-    {
-      "label": "Cursos Gratis",
-      "url": "/cursos-gratis/",
-      "icon": "book",
       "children": [
         {
-          "label": "Curso ChatGPT",
-          "url": "/cursos-gratis/chatgpt/"
+          "label": "Ver todos los servicios",
+          "url": "/#servicios"
         },
         {
-          "label": "Curso HTML Básico",
-          "url": "/cursos-gratis/html-basico/"
-        }
-      ]
-    },
-    {
-      "label": "Servicios Adicionales",
-      "url": "/servicios-adicionales/",
-      "icon": "plus",
-      "children": [
+          "label": "Landing pages",
+          "url": "/landing-pages/"
+        },
         {
           "label": "Diseño Gráfico",
           "url": "/servicios-adicionales/diseno-grafico/"
@@ -55,17 +33,54 @@
         {
           "label": "Music Manager",
           "url": "/servicios-adicionales/music-manager/"
+        },
+        {
+          "label": "Servicios adicionales",
+          "url": "/servicios-adicionales/"
         }
       ]
+    },
+    {
+      "label": "Precios",
+      "url": "/precios-landing-page/"
+    },
+    {
+      "label": "Proyectos",
+      "url": "/portafolio/",
+      "icon": "briefcase"
     },
     {
       "label": "Blog",
       "url": "/blog/",
       "icon": "book"
+    },
+    {
+      "label": "Cursos Gratis",
+      "url": "/cursos-gratis/",
+      "icon": "book",
+      "children": [
+        {
+          "label": "Ver todos los cursos",
+          "url": "/cursos-gratis/"
+        },
+        {
+          "label": "Curso ChatGPT",
+          "url": "/cursos-gratis/chatgpt/"
+        },
+        {
+          "label": "Curso HTML Básico",
+          "url": "/cursos-gratis/html-basico/"
+        }
+      ]
+    },
+    {
+      "label": "Sobre mí",
+      "url": "/sobre-mi/",
+      "icon": "user"
     }
   ],
   "cta": {
-    "label": "Hablemos",
+    "label": "Contacto",
     "url": "/contacto/"
   }
 }

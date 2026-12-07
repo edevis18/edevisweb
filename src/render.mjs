@@ -22,40 +22,43 @@ const esc = (value = '') => String(value)
 const json = (data) => JSON.stringify(data).replaceAll('<', '\\u003c');
 const absolute = (site, path) => `${site.siteUrl}${path === '/' ? '/' : path}`;
 
-function renderMenuItems(navigation, mobile = false) {
-  return navigation.items.map((item) => {
-    const childMarkup = item.children?.length
-      ? `<div class="nav-dropdown" role="menu">${item.children.map((child) => `<a href="${child.url}" role="menuitem">${esc(child.label)}</a>`).join('')}</div>`
-      : '';
-    return `<div class="nav-item${item.children ? ' has-dropdown' : ''}">
-      <a href="${item.url}"${item.children ? ' aria-haspopup="true"' : ''}>${esc(item.label)}${item.children && !mobile ? '<span class="chevron">⌄</span>' : ''}</a>
-      ${childMarkup}
-    </div>`;
+function renderMenuItems(navigation, path, mobile = false) {
+  const isCurrent = (url) => !url.includes('#') && url === path;
+  const current = (url) => isCurrent(url) ? ' aria-current="page"' : '';
+  return navigation.items.filter(item => mobile || !item.mobileOnly).map(item => {
+    if (!item.children?.length) {
+      return `<div class="nav-item"><a href="${esc(item.url)}"${current(item.url)}>${esc(item.label)}</a></div>`;
+    }
+    const active = item.children.some(child => isCurrent(child.url));
+    return `<details class="nav-item nav-section${active ? ' is-current' : ''}" data-nav-section>
+      <summary>${esc(item.label)}<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel">${item.children.map(child => `<a href="${esc(child.url)}"${current(child.url)}>${esc(child.label)}</a>`).join('')}</div>
+    </details>`;
   }).join('');
 }
 
-function header(site, navigation) {
+function header(site, navigation, path) {
   return `<header class="site-header" data-header>
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Edevis Raga, inicio">
         <img src="/assets/images/brand-mark-purple.webp" width="92" height="48" alt="" decoding="async">
         <span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span>
       </a>
-      <nav class="desktop-nav" aria-label="Navegación principal">${renderMenuItems(navigation)}</nav>
-      <a class="button button-small header-cta" href="${navigation.cta.url}">${esc(navigation.cta.label)}</a>
+      <nav class="desktop-nav" aria-label="Navegación principal">${renderMenuItems(navigation, path)}</nav>
+      <a class="button button-small header-cta" href="${navigation.cta.url}"${path === navigation.cta.url ? ' aria-current="page"' : ''}>${esc(navigation.cta.label)}</a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span></span><span></span><span></span>
+        <i aria-hidden="true"><span></span><span></span><span></span></i><strong>Menú</strong>
       </button>
     </div>
   </header>
   <div class="menu-overlay" data-menu-overlay></div>
-  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú principal" aria-hidden="true" inert data-mobile-menu>
     <div class="mobile-menu-head">
       <a class="brand" href="/"><img src="/assets/images/brand-mark-purple.webp" width="82" height="43" alt=""><span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span></a>
       <button type="button" class="menu-close" aria-label="Cerrar menú" data-menu-close>×</button>
     </div>
-    <nav aria-label="Navegación móvil">${renderMenuItems(navigation, true)}</nav>
-    <a class="button mobile-menu-cta" href="${navigation.cta.url}">${esc(navigation.cta.label)} ${icons.arrow}</a>
+    <nav aria-label="Navegación móvil">${renderMenuItems(navigation, path, true)}</nav>
+    <a class="button mobile-menu-cta" href="${navigation.cta.url}"${path === navigation.cta.url ? ' aria-current="page"' : ''}>${esc(navigation.cta.label)} ${icons.arrow}</a>
     <p>${esc(site.availability)}</p>
   </aside>`;
 }
@@ -137,17 +140,17 @@ function shell({ site, navigation, footerData, title, description, path, body, s
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${absolute(site, site.ogImage)}">
   ${article ? `<meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}">` : ''}
-  <link rel="preload" href="/assets/css/styles.css${["/", "/blog/", "/portafolio/"].includes(path) ? "?v=203c0110" : ""}" as="style">
-  <link rel="stylesheet" href="/assets/css/styles.css${["/", "/blog/", "/portafolio/"].includes(path) ? "?v=203c0110" : ""}">
+  <link rel="preload" href="/assets/css/styles.css?v=20261207-nav" as="style">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261207-nav">
   ${schemas.map((item) => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   ${site.analyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date);gtag('config','${site.analyticsId}',{anonymize_ip:true});</script>` : ''}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
-  ${header(site, navigation)}
+  ${header(site, navigation, path)}
   <main id="main-content">${body}</main>
   ${footer(site, footerData)}
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=20261207-nav" defer></script>
 </body>
 </html>`;
 }
@@ -163,10 +166,10 @@ function serviceCards() {
   const cards = [
     ['Desarrollo web', 'Construyo sitios y experiencias digitales rápidas, claras y adaptadas a la forma en que tu negocio realmente trabaja.', '/contacto/', 'code', 'Cotizar una web'],
     ['Landing pages', 'Creo páginas enfocadas en una oferta y una acción concreta: captar contactos, presentar un servicio o vender.', '/landing-pages/', 'target', 'Ver landing pages'],
-    ['Marca y comunicación', 'Te ayudo a ordenar cómo te presentas, qué comunicas y cómo se percibe tu negocio en los puntos de contacto digitales.', '/contacto/', 'spark', 'Consultar sobre mi marca'],
-    ['Marketing digital', 'Conecto la web, el mensaje y la medición para que tus campañas y contenidos tengan una base más útil para crecer.', '/contacto/', 'chart', 'Consultar sobre marketing']
+    ['Marca y comunicación', 'Te ayudo a ordenar cómo te presentas, qué comunicas y cómo se percibe tu negocio en los puntos de contacto digitales.', '/contacto/', 'spark', 'Consultar marca'],
+    ['Marketing digital', 'Conecto la web, el mensaje y la medición para que tus campañas y contenidos tengan una base más útil para crecer.', '/contacto/', 'chart', 'Ver marketing']
   ];
-  return `<div class="card-grid brand-service-grid">${cards.map(([title, text, url, icon, label]) => `<article class="feature-card reveal"><div class="icon-box">${icons[icon]}</div><h3>${title}</h3><p>${text}</p><div class="card-actions"><a class="button button-small" href="${url}">${label} ${icons.arrow}</a>${url === '/landing-pages/' ? '<a class="button button-small button-ghost" href="/precios-landing-page/">Ver precios de landing pages</a>' : ''}</div></article>`).join('')}</div>`;
+  return `<div class="card-grid brand-service-grid">${cards.map(([title, text, url, icon, label]) => `<article class="feature-card reveal"><div class="icon-box">${icons[icon]}</div><h3>${title}</h3><p>${text}</p><div class="card-actions"><a class="button button-small" href="${url}">${label} ${icons.arrow}</a></div></article>`).join('')}</div>`;
 }
 
 export function renderHome(ctx) {
@@ -188,7 +191,7 @@ export function renderHome(ctx) {
     </div>
   </section>
   <section class="stats-strip personal-stats"><div class="container stats-grid"><div><strong>${site.experienceYears}+</strong><span>Años creando en digital</span></div><div><strong>${site.projectsDelivered}+</strong><span>Proyectos desarrollados</span></div><div><strong>Directo</strong><span>Sin intermediarios</span></div><div><strong>Global</strong><span>Trabajo remoto</span></div></div></section>
-  <section class="section" id="servicios"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Así puedo ayudarte</span><h2>Entiendo qué necesitas conseguir.</h2><p>Dependiendo de tu proyecto, puedo ayudarte desde el desarrollo de la web hasta la forma en que presentas tu marca y conectas esa presencia con una estrategia digital.</p></div>${serviceCards()}</div></section>
+  <section class="section" id="servicios"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Así puedo ayudarte</span><h2>Entiendo qué necesitas conseguir.</h2><p>Dependiendo de tu proyecto, puedo ayudarte desde el desarrollo de la web hasta la forma en que presentas tu marca y conectas esa presencia con una estrategia digital.</p></div>${serviceCards()}<div class="service-price-action"><a class="button button-small button-ghost" href="/precios-landing-page/">Ver precios de landing pages ${icons.arrow}</a></div></div></section>
   <section class="section section-alt personal-method"><div class="container personal-method-grid"><div class="method-copy reveal"><span class="eyebrow">Cómo trabajo</span><h2>Primero entiendo el negocio. Después diseño la solución.</h2><p>No creo en hacer una web solo porque “hay que tener una web”. Antes de diseñar necesito saber qué quieres comunicar, a quién quieres llegar y qué debería pasar después de que alguien te encuentre.</p><p>Mi trabajo es unir <strong>criterio, diseño y tecnología</strong> para que cada pantalla, texto y botón tenga una razón.</p><a class="text-link" href="/sobre-mi/">Conoce más sobre mi forma de trabajar ${icons.arrow}</a></div><div class="method-list">${[
     ['01','Entender','Reviso tu idea, oferta, audiencia y objetivo antes de proponer una solución.'],
     ['02','Ordenar','Defino qué necesita ver primero el visitante y cómo debe avanzar la conversación.'],

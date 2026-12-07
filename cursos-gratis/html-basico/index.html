@@ -24,8 +24,8 @@
   <meta name="twitter:description" content="Aprende la estructura esencial de una página web y entiende para qué sirven las etiquetas que vas a utilizar desde el primer archivo HTML.">
   <meta name="twitter:image" content="https://edevisraga.com/assets/images/og-edevis-raga-2026.webp">
   
-  <link rel="preload" href="../../assets/css/styles.css" as="style">
-  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="preload" href="../../assets/css/styles.css?v=20261207-nav" as="style">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261207-nav">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://edevisraga.com/#website","url":"https://edevisraga.com/","name":"Edevis Raga","inLanguage":"es"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://edevisraga.com/#person","name":"Edevis Raga","url":"https://edevisraga.com/","image":"https://edevisraga.com/assets/images/edevis-raga-hero.webp","jobTitle":"Programador y asesor de marca","knowsAbout":["Desarrollo web","Landing pages","Branding","Marketing digital","Optimización de conversión"],"sameAs":["https://www.instagram.com/edevisr","https://www.facebook.com/edevisr","https://www.behance.net/edevis18a165"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Curso Gratis de HTML Básico","description":"Aprende la estructura esencial de una página web y entiende para qué sirven las etiquetas que vas a utilizar desde el primer archivo HTML.","provider":{"@id":"https://edevisraga.com/#person"},"isAccessibleForFree":true,"inLanguage":"es"}</script>
@@ -39,63 +39,33 @@
         <img src="../../assets/images/brand-mark-purple.webp" width="92" height="48" alt="" decoding="async">
         <span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span>
       </a>
-      <nav class="desktop-nav" aria-label="Navegación principal"><div class="nav-item">
-      <a href="../../">Inicio</a>
-      
-    </div><div class="nav-item">
-      <a href="../../sobre-mi/">Sobre mí</a>
-      
-    </div><div class="nav-item">
-      <a href="../../#servicios">Servicios</a>
-      
-    </div><div class="nav-item">
-      <a href="../../portafolio/">Proyectos</a>
-      
-    </div><div class="nav-item has-dropdown">
-      <a href="../../cursos-gratis/" aria-haspopup="true">Cursos Gratis<span class="chevron">⌄</span></a>
-      <div class="nav-dropdown" role="menu"><a href="../../cursos-gratis/chatgpt/" role="menuitem">Curso ChatGPT</a><a href="../../cursos-gratis/html-basico/" role="menuitem">Curso HTML Básico</a></div>
-    </div><div class="nav-item has-dropdown">
-      <a href="../../servicios-adicionales/" aria-haspopup="true">Servicios Adicionales<span class="chevron">⌄</span></a>
-      <div class="nav-dropdown" role="menu"><a href="../../servicios-adicionales/diseno-grafico/" role="menuitem">Diseño Gráfico</a><a href="../../servicios-adicionales/anuncios-ads/" role="menuitem">Anuncios Ads</a><a href="../../servicios-adicionales/publicidad-digital/" role="menuitem">Publicidad Digital</a><a href="../../servicios-adicionales/music-manager/" role="menuitem">Music Manager</a></div>
-    </div><div class="nav-item">
-      <a href="../../blog/">Blog</a>
-      
-    </div></nav>
-      <a class="button button-small header-cta" href="../../contacto/">Hablemos</a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><details class="nav-item nav-section" data-nav-section>
+      <summary>Servicios<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../../#servicios">Ver todos los servicios</a><a href="../../landing-pages/">Landing pages</a><a href="../../servicios-adicionales/diseno-grafico/">Diseño Gráfico</a><a href="../../servicios-adicionales/anuncios-ads/">Anuncios Ads</a><a href="../../servicios-adicionales/publicidad-digital/">Publicidad Digital</a><a href="../../servicios-adicionales/music-manager/">Music Manager</a><a href="../../servicios-adicionales/">Servicios adicionales</a></div>
+    </details><div class="nav-item"><a href="../../precios-landing-page/">Precios</a></div><div class="nav-item"><a href="../../portafolio/">Proyectos</a></div><div class="nav-item"><a href="../../blog/">Blog</a></div><details class="nav-item nav-section is-current" data-nav-section>
+      <summary>Cursos Gratis<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../../cursos-gratis/">Ver todos los cursos</a><a href="../../cursos-gratis/chatgpt/">Curso ChatGPT</a><a href="../../cursos-gratis/html-basico/" aria-current="page">Curso HTML Básico</a></div>
+    </details><div class="nav-item"><a href="../../sobre-mi/">Sobre mí</a></div></nav>
+      <a class="button button-small header-cta" href="../../contacto/">Contacto</a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span></span><span></span><span></span>
+        <i aria-hidden="true"><span></span><span></span><span></span></i><strong>Menú</strong>
       </button>
     </div>
   </header>
   <div class="menu-overlay" data-menu-overlay></div>
-  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú principal" aria-hidden="true" inert data-mobile-menu>
     <div class="mobile-menu-head">
       <a class="brand" href="../../"><img src="../../assets/images/brand-mark-purple.webp" width="82" height="43" alt=""><span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span></a>
       <button type="button" class="menu-close" aria-label="Cerrar menú" data-menu-close>×</button>
     </div>
-    <nav aria-label="Navegación móvil"><div class="nav-item">
-      <a href="../../">Inicio</a>
-      
-    </div><div class="nav-item">
-      <a href="../../sobre-mi/">Sobre mí</a>
-      
-    </div><div class="nav-item">
-      <a href="../../#servicios">Servicios</a>
-      
-    </div><div class="nav-item">
-      <a href="../../portafolio/">Proyectos</a>
-      
-    </div><div class="nav-item has-dropdown">
-      <a href="../../cursos-gratis/" aria-haspopup="true">Cursos Gratis</a>
-      <div class="nav-dropdown" role="menu"><a href="../../cursos-gratis/chatgpt/" role="menuitem">Curso ChatGPT</a><a href="../../cursos-gratis/html-basico/" role="menuitem">Curso HTML Básico</a></div>
-    </div><div class="nav-item has-dropdown">
-      <a href="../../servicios-adicionales/" aria-haspopup="true">Servicios Adicionales</a>
-      <div class="nav-dropdown" role="menu"><a href="../../servicios-adicionales/diseno-grafico/" role="menuitem">Diseño Gráfico</a><a href="../../servicios-adicionales/anuncios-ads/" role="menuitem">Anuncios Ads</a><a href="../../servicios-adicionales/publicidad-digital/" role="menuitem">Publicidad Digital</a><a href="../../servicios-adicionales/music-manager/" role="menuitem">Music Manager</a></div>
-    </div><div class="nav-item">
-      <a href="../../blog/">Blog</a>
-      
-    </div></nav>
-    <a class="button mobile-menu-cta" href="../../contacto/">Hablemos <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <nav aria-label="Navegación móvil"><div class="nav-item"><a href="../../">Inicio</a></div><details class="nav-item nav-section" data-nav-section>
+      <summary>Servicios<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../../#servicios">Ver todos los servicios</a><a href="../../landing-pages/">Landing pages</a><a href="../../servicios-adicionales/diseno-grafico/">Diseño Gráfico</a><a href="../../servicios-adicionales/anuncios-ads/">Anuncios Ads</a><a href="../../servicios-adicionales/publicidad-digital/">Publicidad Digital</a><a href="../../servicios-adicionales/music-manager/">Music Manager</a><a href="../../servicios-adicionales/">Servicios adicionales</a></div>
+    </details><div class="nav-item"><a href="../../precios-landing-page/">Precios</a></div><div class="nav-item"><a href="../../portafolio/">Proyectos</a></div><div class="nav-item"><a href="../../blog/">Blog</a></div><details class="nav-item nav-section is-current" data-nav-section>
+      <summary>Cursos Gratis<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="nav-panel"><a href="../../cursos-gratis/">Ver todos los cursos</a><a href="../../cursos-gratis/chatgpt/">Curso ChatGPT</a><a href="../../cursos-gratis/html-basico/" aria-current="page">Curso HTML Básico</a></div>
+    </details><div class="nav-item"><a href="../../sobre-mi/">Sobre mí</a></div></nav>
+    <a class="button mobile-menu-cta" href="../../contacto/">Contacto <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p>Trabajo de forma remota con clientes de cualquier parte del mundo</p>
   </aside>
   <main id="main-content"><nav class="breadcrumbs container" aria-label="Migas de pan"><ol><li><a href="../../">Inicio</a></li><li><a href="../../cursos-gratis/">Cursos Gratis</a></li><li><span aria-current="page">Curso Gratis de HTML Básico</span></li></ol></nav><section class="inner-hero"><div class="container narrow reveal"><span class="eyebrow">Curso gratis · Desarrollo web</span><h1>Curso Gratis de HTML Básico</h1><p>Aprende la estructura esencial de una página web y entiende para qué sirven las etiquetas que vas a utilizar desde el primer archivo HTML.</p></div></section><section class="section"><div class="container split-grid"><div class="sticky-copy reveal"><span class="eyebrow">Empecemos por la base</span><h2>HTML es la estructura de la web</h2><p>Antes de pensar en efectos o frameworks, conviene entender cómo se organiza un documento. Aquí te muestro las piezas fundamentales para crear una página sencilla, semántica y fácil de continuar mejorando.</p></div><div class="benefit-stack"><article class="benefit-row reveal"><span>01</span><div><h3>Documento y estructura</h3><p>Comprende html, head y body, y por qué cada parte del documento tiene una función distinta.</p></div></article><article class="benefit-row reveal"><span>02</span><div><h3>Texto con sentido</h3><p>Usa títulos, párrafos y listas manteniendo una jerarquía clara para personas y buscadores.</p></div></article><article class="benefit-row reveal"><span>03</span><div><h3>Enlaces e imágenes</h3><p>Aprende a conectar páginas, abrir recursos externos e incorporar imágenes con texto alternativo.</p></div></article><article class="benefit-row reveal"><span>04</span><div><h3>HTML semántico</h3><p>Organiza header, main, section, article y footer para que el contenido sea más fácil de entender y mantener.</p></div></article></div></div></section><section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Ponlo en práctica</span><h2>Tu primera práctica</h2></div><div class="check-grid"><div class="check-item reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Crear un index.html desde cero</span></div><div class="check-item reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Agregar un H1 y varios bloques de contenido</span></div><div class="check-item reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Crear un enlace interno y uno externo</span></div><div class="check-item reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Insertar una imagen con atributo alt</span></div><div class="check-item reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Separar el contenido en header, main y footer</span></div></div></div></section><section class="section"><div class="container narrow reveal"><span class="eyebrow">Siguiente paso</span><h2>Lo importante es entender la base</h2><p>Cuando dominas la estructura, CSS y JavaScript dejan de sentirse como piezas sueltas. Construye primero una página sencilla y válida; después podrás añadir diseño e interacción con mucha más claridad.</p><a class="button button-ghost" href="../../cursos-gratis/">Ver todos los cursos <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section></main>
@@ -119,6 +89,6 @@
   </footer>
   <a class="floating-contact" href="https://wa.me/5804246538309?text=Hola%20Edevis%2C%20tengo%20un%20proyecto%20y%20quiero%20conversar%20contigo." target="_blank" rel="noopener noreferrer" aria-label="Conversar por WhatsApp" data-track="whatsapp-floating"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.7-5A7 7 0 0 1 3 12V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg><span>Hablemos</span></a>
   <button class="back-to-top" type="button" aria-label="Volver arriba" data-back-top>↑</button>
-  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/main.js?v=20261207-nav" defer></script>
 </body>
 </html>

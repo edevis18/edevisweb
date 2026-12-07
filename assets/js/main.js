@@ -9,42 +9,73 @@
   const closeButton = document.querySelector('[data-menu-close]');
   let previousFocus = null;
 
-  const focusableSelector = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const focusableSelector = 'summary,a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const sections = [...document.querySelectorAll('[data-nav-section]')];
+  const desktopNav = document.querySelector('.desktop-nav');
+  const desktopBreakpoint = window.matchMedia('(min-width: 1121px)');
 
-  function setMenu(open) {
+  function setMenu(open, restoreFocus = true) {
     if (!menu || !overlay || !toggle) return;
+    if (open) previousFocus = document.activeElement;
     menu.classList.toggle('open', open);
     overlay.classList.toggle('open', open);
     body.classList.toggle('menu-open', open);
+    menu.inert = !open;
     menu.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     if (open) {
-      previousFocus = document.activeElement;
-      menu.querySelector(focusableSelector)?.focus();
-    } else if (previousFocus instanceof HTMLElement) {
-      previousFocus.focus();
+      closeButton?.focus();
+    } else {
+      menu.querySelectorAll('details[open]').forEach(section => { section.open = false; });
+      if (restoreFocus && previousFocus instanceof HTMLElement) previousFocus.focus({preventScroll:true});
+      previousFocus = null;
     }
   }
+
+  sections.forEach(section => {
+    section.addEventListener('toggle', () => {
+      if (!section.open) return;
+      sections.filter(other => other !== section && other.closest('nav') === section.closest('nav'))
+        .forEach(other => { other.open = false; });
+    });
+  });
+
+  function closeDesktop() {
+    desktopNav?.querySelectorAll('details[open]').forEach(section => { section.open = false; });
+  }
+  document.addEventListener('click', event => {
+    if (!desktopNav?.contains(event.target) || event.target.closest('a')) closeDesktop();
+  });
+  desktopNav?.addEventListener('focusout', event => {
+    if (event.relatedTarget && !desktopNav.contains(event.relatedTarget)) closeDesktop();
+  });
+  desktopBreakpoint.addEventListener('change', () => {
+    if (menu?.classList.contains('open')) setMenu(false, false);
+    closeDesktop();
+  });
 
   toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   closeButton?.addEventListener('click', () => setMenu(false));
   overlay?.addEventListener('click', () => setMenu(false));
-  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false, false)));
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.classList.contains('open')) setMenu(false);
-    if (event.key !== 'Tab' || !menu?.classList.contains('open')) return;
-    const focusable = [...menu.querySelectorAll(focusableSelector)];
+  document.addEventListener('keydown', event => {
+    const menuOpen = menu?.classList.contains('open');
+    if (event.key === 'Escape') {
+      if (menuOpen) { event.preventDefault(); setMenu(false); return; }
+      const section = desktopNav?.querySelector('details[open]');
+      if (section) { section.open = false; section.querySelector('summary')?.focus(); }
+      return;
+    }
+    if (event.key !== 'Tab' || !menuOpen) return;
+    const focusable = [...menu.querySelectorAll(focusableSelector)].filter(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
     if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
+    const [first, last] = [focusable[0], focusable.at(-1)];
     if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
+      event.preventDefault(); last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
+      event.preventDefault(); first.focus();
     }
   });
 
