@@ -37,12 +37,20 @@ function renderMenuItems(navigation, path, mobile = false) {
   }).join('');
 }
 
+function languageFlag(lang) {
+  const attributes = 'class="language-flag" width="20" height="13" viewBox="0 0 24 16" aria-hidden="true" focusable="false" style="flex:none;margin-inline-start:.35rem;border-radius:2px;outline:1px solid #2a15421a"';
+  if (lang === 'es') {
+    return '<svg ' + attributes + '><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/><path fill="#aa151b" d="M6 5.75h4v3.4c0 1.2-1.2 2-2 2s-2-.8-2-2z"/><path fill="#f5d47b" d="M6.7 6.9h1.05v1.4H6.7zm1.55 1.65H9.3v1.35H8.25z"/></svg>';
+  }
+  return '<svg ' + attributes + '><path fill="#fff" d="M0 0h24v16H0z"/><path fill="#b31942" d="M0 0h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24V16H0z"/><path fill="#0a3161" d="M0 0h10.4v8.62H0z"/><path stroke="#fff" stroke-width=".65" stroke-linecap="round" stroke-dasharray=".12 1.58" d="M1.15 1.3h8.5M2 2.8h7M1.15 4.3h8.5M2 5.8h7M1.15 7.3h8.5"/></svg>';
+}
+
 function header(site, navigation, path) {
   const english = site.language === 'en';
   const home = english ? '/en/' : '/';
   const languageLink = (mobile = false) => {
     const target = site.languagePairs?.[path]?.[english ? 'es' : 'en'] || (english ? '/' : '/en/');
-    return `<a class="language-switch${mobile ? ' language-switch-mobile' : ''}" href="${target}" hreflang="${english ? 'es' : 'en'}" lang="${english ? 'es' : 'en'}" aria-label="${english ? 'Español' : 'English'}">${english ? 'ES' : 'EN'}</a>`;
+    return `<a class="language-switch${mobile ? ' language-switch-mobile' : ''}" href="${target}" hreflang="${english ? 'es' : 'en'}" lang="${english ? 'es' : 'en'}" aria-label="${english ? 'Español' : 'English'}"><span>${english ? 'ES' : 'EN'}</span>${languageFlag(english ? 'es' : 'en')}</a>`;
   };
   return `<header class="site-header" data-header>
     <div class="container header-inner">
