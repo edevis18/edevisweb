@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -34,7 +35,19 @@ const [site, navigation, footerData, pages, posts, portfolio, testimonials, offe
   load('offerings.json')
 ]);
 
-const ctx = { site, navigation, footerData, pages, posts, portfolio, testimonials };
+// Use new URLs when these assets change, even on caches that ignore query strings.
+async function versionAsset(dir, name, extension) {
+  const data = await readFile(join(root, 'assets', dir, `${name}.${extension}`));
+  const digest = createHash('sha256').update(data).digest('hex').slice(0, 12);
+  const file = `${name}.${digest}.${extension}`;
+  await writeFile(join(root, 'assets', dir, file), data);
+  return `/assets/${dir}/${file}`;
+}
+const [cssAsset, jsAsset] = await Promise.all([
+  versionAsset('css', 'styles', 'css'),
+  versionAsset('js', 'main', 'js')
+]);
+const ctx = { site: { ...site, cssAsset, jsAsset }, navigation, footerData, pages, posts, portfolio, testimonials };
 
 const legacyBlogRedirects = {
   'como-vender-ebook-con-landing-page': '/blog/que-debe-tener-landing-page-para-captar-clientes/',

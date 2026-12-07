@@ -140,8 +140,8 @@ function shell({ site, navigation, footerData, title, description, path, body, s
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${absolute(site, site.ogImage)}">
   ${article ? `<meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}">` : ''}
-  <link rel="preload" href="/assets/css/styles.css?v=20261207-nav" as="style">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261207-nav">
+  <link rel="preload" href="${site.cssAsset || '/assets/css/styles.css'}" as="style">
+  <link rel="stylesheet" href="${site.cssAsset || '/assets/css/styles.css'}">
   ${schemas.map((item) => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   ${site.analyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date);gtag('config','${site.analyticsId}',{anonymize_ip:true});</script>` : ''}
 </head>
@@ -150,7 +150,7 @@ function shell({ site, navigation, footerData, title, description, path, body, s
   ${header(site, navigation, path)}
   <main id="main-content">${body}</main>
   ${footer(site, footerData)}
-  <script src="/assets/js/main.js?v=20261207-nav" defer></script>
+  <script src="${site.jsAsset || '/assets/js/main.js'}" defer></script>
 </body>
 </html>`;
 }
@@ -167,7 +167,7 @@ function serviceCards() {
     ['Desarrollo web', 'Construyo sitios y experiencias digitales rápidas, claras y adaptadas a la forma en que tu negocio realmente trabaja.', '/contacto/', 'code', 'Cotizar una web'],
     ['Landing pages', 'Creo páginas enfocadas en una oferta y una acción concreta: captar contactos, presentar un servicio o vender.', '/landing-pages/', 'target', 'Ver landing pages'],
     ['Marca y comunicación', 'Te ayudo a ordenar cómo te presentas, qué comunicas y cómo se percibe tu negocio en los puntos de contacto digitales.', '/contacto/', 'spark', 'Consultar marca'],
-    ['Marketing digital', 'Conecto la web, el mensaje y la medición para que tus campañas y contenidos tengan una base más útil para crecer.', '/contacto/', 'chart', 'Ver marketing']
+    ['Marketing digital', 'Conecto la web, el mensaje y la medición para que tus campañas y contenidos tengan una base más útil para crecer.', '/servicios-adicionales/publicidad-digital/', 'chart', 'Ver marketing']
   ];
   return `<div class="card-grid brand-service-grid">${cards.map(([title, text, url, icon, label]) => `<article class="feature-card reveal"><div class="icon-box">${icons[icon]}</div><h3>${title}</h3><p>${text}</p><div class="card-actions"><a class="button button-small" href="${url}">${label} ${icons.arrow}</a></div></article>`).join('')}</div>`;
 }
