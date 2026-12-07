@@ -7,6 +7,9 @@ const icons = {
   mobile: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></svg>',
   chart: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   message: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.7-5A7 7 0 0 1 3 12V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg>',
+  phone: '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-4-2-2 2a13 13 0 0 1-8-8l2-2z"/></svg>',
+  pin: '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  mail: '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   globe: '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
   code: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></svg>',
   shield: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg>'
@@ -83,6 +86,12 @@ function footer(site, footerData) {
   const english = site.language === 'en';
   const home = english ? '/en/' : '/';
   const message = english ? 'Hi Edevis, I would like to discuss a web project.' : 'Hola Edevis, tengo un proyecto y quiero conversar contigo.';
+  const { phoneLabel, location } = site.footerContact;
+  // The printed Venezuelan mobile number retains its domestic prefix; WhatsApp needs international digits.
+  const whatsAppDigits = phoneLabel.replace(/\D/g,'').replace(/^580(?=4)/,'58');
+  const footerContacts = `<li><a class="footer-contact-item" href="https://wa.me/${whatsAppDigits}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: ${esc(phoneLabel)}" data-track="whatsapp_footer">${icons.phone}<span>${esc(phoneLabel)}</span></a></li>
+          <li><span class="footer-contact-item">${icons.pin}<span>${esc(location)}</span></span></li>
+          <li><a class="footer-contact-item" href="mailto:${esc(site.email)}">${icons.mail}<span>${esc(site.email)}</span></a></li>`;
   return `<footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -94,11 +103,15 @@ function footer(site, footerData) {
           <a href="${site.social.facebook}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
         </div>
       </div>
-      ${footerData.columns.map((column) => `<div><h2>${esc(column.title)}</h2><ul>${column.links.map((link) => `<li><a href="${link.url}">${esc(link.label)}</a></li>`).join('')}</ul></div>`).join('')}
+      ${footerData.columns.map((column) => {
+        const contactUrl = english ? '/en/contact/' : '/contacto/';
+        const info = column.links.some(link => link.url === contactUrl);
+        const links = info ? column.links.filter(link => link.url !== contactUrl) : column.links;
+        return `<div${info ? ' class="footer-information"' : ''}><h2>${esc(column.title)}</h2><ul>${info ? footerContacts : ''}${links.map(link => `<li><a href="${link.url}">${esc(link.label)}</a></li>`).join('')}</ul></div>`;
+      }).join('')}
     </div>
     <div class="container footer-bottom">
       <p>© <span data-current-year>2026</span> Edevis Raga. ${english ? 'All rights reserved.' : 'Todos los derechos reservados.'}</p>
-      <p>${english ? 'Web design and development. Work directly with me.' : 'Diseño, desarrollo y estrategia digital desde una relación de trabajo directa.'}</p>
     </div>
   </footer>
   <a class="floating-contact" href="${site.whatsappUrl}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" aria-label="${english ? 'Message me on WhatsApp' : 'Conversar por WhatsApp'}" data-track="whatsapp-floating">${icons.message}<span>${english ? 'WhatsApp' : 'Hablemos'}</span></a>

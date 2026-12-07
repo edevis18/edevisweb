@@ -793,3 +793,9 @@ body small { font-size: 20px !important; line-height: 1.55; }
   .site-header .brand img { width: 35px; }
   .site-header .menu-toggle { padding-inline: .4rem; }
 }
+
+/* Footer contacts share one alignment across languages and can wrap on narrow screens. */
+.footer-information { min-width: 0; }
+.footer-contact-item { display: flex; align-items: flex-start; gap: .5rem; min-width: 0; }
+.footer-contact-item svg { flex: 0 0 20px; margin-top: .23em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; color: var(--primary); }
+.footer-contact-item > span { min-width: 0; overflow-wrap: anywhere; }

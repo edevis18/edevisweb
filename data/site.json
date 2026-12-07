@@ -29,5 +29,9 @@
     "background": "#ffffff",
     "surface": "#ffffff",
     "text": "#201825"
+  },
+  "footerContact": {
+    "phoneLabel": "+58 04246538309",
+    "location": "Cabimas, Venezuela"
   }
 }
