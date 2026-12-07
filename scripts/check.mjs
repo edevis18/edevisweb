@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, relative, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
+import { englishPages, languagePairs } from '../src/english.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -78,12 +79,37 @@ for (const file of htmlFiles) {
     continue;
   }
   indexableHtml.add(url);
+  const isEnglish = path.startsWith('/en/');
+  const lang = isEnglish ? 'en' : 'es';
+  if (!html.includes(`<html lang="${lang}">`)) errors.push(`${path}: idioma del documento incorrecto`);
+  const pair = languagePairs[path];
+  const alts = [...html.matchAll(/<link rel="alternate" hreflang="(es|en)" href="([^"]+)"/g)];
+  if (pair) {
+    if (alts.length !== 2) errors.push(`${path}: faltan alternativas es/en`);
+    for (const code of ['es','en']) {
+      const expected = new URL(pair[code], siteUrl).href;
+      if (!indexedSet.has(expected) || !alts.some(m => m[1] === code && m[2] === expected)) errors.push(`${path}: alternativa ${code} incorrecta o fuera del sitemap`);
+    }
+  } else if (alts.length) errors.push(`${path}: alternativas sin página equivalente`);
+  if (isEnglish) {
+    if (!html.includes('lang="es" aria-label="Español"')) errors.push(`${path}: falta selector a español`);
+    const escapedLangLinks = [...html.matchAll(/<(?:a|form) [^>]*(?:href|action)="([^"]+)"/g)].map(m=>m[1]);
+    for (const href of escapedLangLinks) {
+      if (/^(https?:|mailto:|tel:|#)/i.test(href)) continue;
+      const target = new URL(href, url);
+      if (target.pathname.startsWith('/en/') || target.pathname.startsWith('/assets/')) continue;
+      // Spanish is available only through the deliberate language selector.
+      if (!html.includes(`href="${href}" hreflang="es"`)) errors.push(`${path}: enlace involuntario a español: ${href}`);
+    }
+  }
   if (canonicals[0] !== url) errors.push(`${path}: canónica diferente de ${url}`);
   if (!indexedSet.has(url)) errors.push(`${path}: página indexable ausente del sitemap`);
 }
 for (const url of indexedSet) {
   if (!indexableHtml.has(url)) errors.push(`Sitemap: ${url} no corresponde a una página canónica indexable`);
 }
+
+if (indexed.filter(url => new URL(url).pathname.startsWith('/en/')).length !== englishPages.length) errors.push('Falta una URL inglesa en el sitemap');
 
 if (htmlFiles.length < 25) errors.push(`Solo se generaron ${htmlFiles.length} páginas HTML`);
 

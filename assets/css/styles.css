@@ -782,3 +782,14 @@ body small { font-size: 20px !important; line-height: 1.55; }
 @media (max-width: 620px) {
   .brand-service-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.language-switch { flex: 0 0 auto; display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 44px; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 10px; color: var(--primary); font-size: 1rem; }
+.language-switch:hover { background: #f5eafa; border-color: var(--primary); }
+.language-switch-mobile { margin-top: .75rem; }
+.site-header .language-switch + .menu-toggle { margin-left: 0; }
+@media (max-width: 1120px) { .site-header .language-switch { margin-left: auto; } }
+@media (max-width: 360px) {
+  .site-header .brand { gap: .3rem; }
+  .site-header .brand img { width: 35px; }
+  .site-header .menu-toggle { padding-inline: .4rem; }
+}

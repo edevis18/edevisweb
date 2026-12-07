@@ -1,0 +1,16 @@
+{
+  "name": "Edevis Raga — Web Design and Landing Pages",
+  "short_name": "Edevis Raga",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7407b8",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "../assets/images/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

@@ -23,7 +23,7 @@
     menu.inert = !open;
     menu.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    toggle.setAttribute('aria-label', open ? (toggle.dataset.closeLabel || 'Cerrar menú') : (toggle.dataset.openLabel || 'Abrir menú'));
     if (open) {
       closeButton?.focus();
     } else {
@@ -128,13 +128,19 @@
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const status = form.querySelector('.form-status');
+    const english = document.documentElement.lang === 'en';
     if (!form.checkValidity()) {
       form.reportValidity();
-      if (status) status.textContent = 'Completa los campos obligatorios para continuar.';
+      if (status) status.textContent = english ? 'Complete the required fields to continue.' : 'Completa los campos obligatorios para continuar.';
       return;
     }
     const data = new FormData(form);
-    const text = [
+    const text = (english ? [
+      'Hi Edevis, I would like to discuss a web project.', '',
+      `Name: ${data.get('name')}`, `Email: ${data.get('email')}`,
+      `Country: ${data.get('country') || 'Not provided'}`, `Project: ${data.get('project')}`,
+      `Details: ${data.get('message')}`
+    ] : [
       'Hola Edevis, quiero conversar contigo sobre un proyecto.',
       '',
       `Nombre: ${data.get('name')}`,
@@ -142,10 +148,10 @@
       `País: ${data.get('country') || 'No indicado'}`,
       `Tipo de proyecto: ${data.get('project')}`,
       `Detalles: ${data.get('message')}`
-    ].join('\n');
+    ]).join('\n');
     const number = form.dataset.whatsapp;
-    track('generate_lead', { method: 'whatsapp_form', project_type: String(data.get('project')) });
-    if (status) status.textContent = 'Abriendo WhatsApp con el resumen de tu solicitud…';
+    track(english ? 'whatsapp_form_open' : 'generate_lead', { method: 'whatsapp_form', project_type: String(data.get('project')), page_path: location.pathname });
+    if (status) status.textContent = english ? 'Opening WhatsApp with your project summary…' : 'Abriendo WhatsApp con el resumen de tu solicitud…';
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   });
 

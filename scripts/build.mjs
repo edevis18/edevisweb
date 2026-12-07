@@ -20,6 +20,7 @@ import {
   renderLegal,
   render404
 } from '../src/render.mjs';
+import { englishPages, languagePairs, renderEnglish } from '../src/english.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = async (name) => JSON.parse(await readFile(join(root, 'data', name), 'utf8'));
@@ -47,7 +48,7 @@ const [cssAsset, jsAsset] = await Promise.all([
   versionAsset('css', 'styles', 'css'),
   versionAsset('js', 'main', 'js')
 ]);
-const ctx = { site: { ...site, cssAsset, jsAsset }, navigation, footerData, pages, posts, portfolio, testimonials };
+const ctx = { site: { ...site, cssAsset, jsAsset, languagePairs }, navigation, footerData, pages, posts, portfolio, testimonials };
 
 const legacyBlogRedirects = {
   'como-vender-ebook-con-landing-page': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
@@ -119,6 +120,7 @@ for (const [slug, target] of Object.entries(legacyBlogRedirects)) await writeRou
 await writeRoute('/politica-de-privacidad/', renderLegal(ctx, 'privacy'));
 await writeRoute('/terminos-de-servicio/', renderLegal(ctx, 'terms'));
 await writeRoute('/404.html', render404(ctx));
+for (const page of englishPages) await writeRoute(page.path, renderEnglish(page, ctx.site, posts));
 
 const routePaths = [
   '/',
@@ -139,9 +141,15 @@ const routePaths = [
   '/terminos-de-servicio/'
 ];
 
+const mappedSpanish = englishPages.map(p => p.es).filter(Boolean);
+if (new Set(mappedSpanish).size !== mappedSpanish.length || routePaths.some(path => !mappedSpanish.includes(path)) || mappedSpanish.some(path => !routePaths.includes(path))) {
+  throw new Error('English equivalents must cover each indexable Spanish page exactly once.');
+}
+const allRoutes = [...routePaths, ...englishPages.map(p => p.path)];
+if (new Set(allRoutes).size !== allRoutes.length) throw new Error('Duplicate English or Spanish routes.');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routePaths.map((path) => `  <url><loc>${site.siteUrl}${path}</loc></url>`).join('\n')}
+${allRoutes.map((path) => `  <url><loc>${site.siteUrl}${path}</loc></url>`).join('\n')}
 </urlset>\n`;
 await writeFile(join(root, 'sitemap.xml'), sitemap, 'utf8');
 
@@ -159,4 +167,11 @@ const manifest = {
 };
 await writeFile(join(root, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2), 'utf8');
 
-console.log(`Sitio generado: ${routePaths.length} URLs indexables.`);
+console.log(`Sitio generado: ${routePaths.length} URLs en español y ${englishPages.length} en inglés.`);
+
+await writeFile(join(root, 'en', 'manifest.webmanifest'), JSON.stringify({
+  ...manifest,
+  name: 'Edevis Raga — Web Design and Landing Pages',
+  lang: 'en',
+  icons: [{...manifest.icons[0], src:'../assets/images/favicon.png'}]
+}, null, 2) + '\n', 'utf8');

@@ -38,36 +38,47 @@ function renderMenuItems(navigation, path, mobile = false) {
 }
 
 function header(site, navigation, path) {
+  const english = site.language === 'en';
+  const home = english ? '/en/' : '/';
+  const languageLink = (mobile = false) => {
+    const target = site.languagePairs?.[path]?.[english ? 'es' : 'en'] || (english ? '/' : '/en/');
+    return `<a class="language-switch${mobile ? ' language-switch-mobile' : ''}" href="${target}" hreflang="${english ? 'es' : 'en'}" lang="${english ? 'es' : 'en'}" aria-label="${english ? 'Español' : 'English'}">${english ? 'ES' : 'EN'}</a>`;
+  };
   return `<header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Edevis Raga, inicio">
+      <a class="brand" href="${home}" aria-label="${english ? 'Edevis Raga, home' : 'Edevis Raga, inicio'}">
         <img src="/assets/images/brand-mark-purple.webp" width="92" height="48" alt="" decoding="async">
-        <span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span>
+        <span><strong>Edevis Raga</strong><small>${english ? 'Web · Brand · Marketing' : 'Web · Marca · Marketing'}</small></span>
       </a>
-      <nav class="desktop-nav" aria-label="Navegación principal">${renderMenuItems(navigation, path)}</nav>
+      <nav class="desktop-nav" aria-label="${english ? 'Main navigation' : 'Navegación principal'}">${renderMenuItems(navigation, path)}</nav>
       <a class="button button-small header-cta" href="${navigation.cta.url}"${path === navigation.cta.url ? ' aria-current="page"' : ''}>${esc(navigation.cta.label)}</a>
-      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <i aria-hidden="true"><span></span><span></span><span></span></i><strong>Menú</strong>
+      ${languageLink()}
+      <button class="menu-toggle" type="button" aria-label="${english ? 'Open menu' : 'Abrir menú'}" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle data-open-label="${english ? 'Open menu' : 'Abrir menú'}" data-close-label="${english ? 'Close menu' : 'Cerrar menú'}">
+        <i aria-hidden="true"><span></span><span></span><span></span></i><strong>${english ? 'Menu' : 'Menú'}</strong>
       </button>
     </div>
   </header>
   <div class="menu-overlay" data-menu-overlay></div>
-  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú principal" aria-hidden="true" inert data-mobile-menu>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="${english ? 'Main menu' : 'Menú principal'}" aria-hidden="true" inert data-mobile-menu>
     <div class="mobile-menu-head">
-      <a class="brand" href="/"><img src="/assets/images/brand-mark-purple.webp" width="82" height="43" alt=""><span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span></a>
-      <button type="button" class="menu-close" aria-label="Cerrar menú" data-menu-close>×</button>
+      <a class="brand" href="${home}"><img src="/assets/images/brand-mark-purple.webp" width="82" height="43" alt=""><span><strong>Edevis Raga</strong><small>${english ? 'Web · Brand · Marketing' : 'Web · Marca · Marketing'}</small></span></a>
+      <button type="button" class="menu-close" aria-label="${english ? 'Close menu' : 'Cerrar menú'}" data-menu-close>×</button>
     </div>
-    <nav aria-label="Navegación móvil">${renderMenuItems(navigation, path, true)}</nav>
+    <nav aria-label="${english ? 'Mobile navigation' : 'Navegación móvil'}">${renderMenuItems(navigation, path, true)}</nav>
     <a class="button mobile-menu-cta" href="${navigation.cta.url}"${path === navigation.cta.url ? ' aria-current="page"' : ''}>${esc(navigation.cta.label)} ${icons.arrow}</a>
+    ${languageLink(true)}
     <p>${esc(site.availability)}</p>
   </aside>`;
 }
 
 function footer(site, footerData) {
+  const english = site.language === 'en';
+  const home = english ? '/en/' : '/';
+  const message = english ? 'Hi Edevis, I would like to discuss a web project.' : 'Hola Edevis, tengo un proyecto y quiero conversar contigo.';
   return `<footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/"><img src="/assets/images/brand-mark-purple.webp" width="92" height="48" alt=""><span><strong>Edevis Raga</strong><small>Web · Marca · Marketing</small></span></a>
+        <a class="brand" href="${home}"><img src="/assets/images/brand-mark-purple.webp" width="92" height="48" alt=""><span><strong>Edevis Raga</strong><small>${english ? 'Web · Brand · Marketing' : 'Web · Marca · Marketing'}</small></span></a>
         <p>${esc(footerData.summary)}</p>
         <div class="social-links">
           <a href="${site.social.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
@@ -78,20 +89,25 @@ function footer(site, footerData) {
       ${footerData.columns.map((column) => `<div><h2>${esc(column.title)}</h2><ul>${column.links.map((link) => `<li><a href="${link.url}">${esc(link.label)}</a></li>`).join('')}</ul></div>`).join('')}
     </div>
     <div class="container footer-bottom">
-      <p>© <span data-current-year>2026</span> Edevis Raga. Todos los derechos reservados.</p>
-      <p>Diseño, desarrollo y estrategia digital desde una relación de trabajo directa.</p>
+      <p>© <span data-current-year>2026</span> Edevis Raga. ${english ? 'All rights reserved.' : 'Todos los derechos reservados.'}</p>
+      <p>${english ? 'Web design and development. Work directly with me.' : 'Diseño, desarrollo y estrategia digital desde una relación de trabajo directa.'}</p>
     </div>
   </footer>
-  <a class="floating-contact" href="${site.whatsappUrl}?text=${encodeURIComponent('Hola Edevis, tengo un proyecto y quiero conversar contigo.')}" target="_blank" rel="noopener noreferrer" aria-label="Conversar por WhatsApp" data-track="whatsapp-floating">${icons.message}<span>Hablemos</span></a>
-  <button class="back-to-top" type="button" aria-label="Volver arriba" data-back-top>↑</button>`;
+  <a class="floating-contact" href="${site.whatsappUrl}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" aria-label="${english ? 'Message me on WhatsApp' : 'Conversar por WhatsApp'}" data-track="whatsapp-floating">${icons.message}<span>${english ? 'WhatsApp' : 'Hablemos'}</span></a>
+  <button class="back-to-top" type="button" aria-label="${english ? 'Back to top' : 'Volver arriba'}" data-back-top>↑</button>`;
 }
 
 function breadcrumbs(items) {
   return `<nav class="breadcrumbs container" aria-label="Migas de pan"><ol>${items.map((item, index) => `<li>${item.url && index < items.length - 1 ? `<a href="${item.url}">${esc(item.label)}</a>` : `<span aria-current="page">${esc(item.label)}</span>`}</li>`).join('')}</ol></nav>`;
 }
 
-function shell({ site, navigation, footerData, title, description, path, body, schema = [], type = 'website', article = null, noindex = false }) {
+export function shell({ site, navigation, footerData, title, description, path, body, schema = [], type = 'website', article = null, noindex = false }) {
   const canonical = absolute(site, path);
+  const english = site.language === 'en';
+  const pair = site.languagePairs?.[path];
+  const alternateLinks = pair && !noindex
+    ? ['es', 'en'].map(lang => `<link rel="alternate" hreflang="${lang}" href="${absolute(site, pair[lang])}">`).join('\n  ')
+    : '';
   const schemas = [
     {
       '@context': 'https://schema.org',
@@ -99,7 +115,7 @@ function shell({ site, navigation, footerData, title, description, path, body, s
       '@id': `${site.siteUrl}/#website`,
       url: `${site.siteUrl}/`,
       name: site.name,
-      inLanguage: 'es'
+      inLanguage: ['es', 'en']
     },
     {
       '@context': 'https://schema.org',
@@ -108,14 +124,14 @@ function shell({ site, navigation, footerData, title, description, path, body, s
       name: site.name,
       url: `${site.siteUrl}/`,
       image: absolute(site, site.profileImage),
-      jobTitle: 'Programador y asesor de marca',
-      knowsAbout: ['Desarrollo web', 'Landing pages', 'Branding', 'Marketing digital', 'Optimización de conversión'],
+      jobTitle: english ? 'Web designer and developer' : 'Programador y asesor de marca',
+      knowsAbout: english ? ['Web design', 'Landing pages', 'Branding', 'Digital marketing'] : ['Desarrollo web', 'Landing pages', 'Branding', 'Marketing digital', 'Optimización de conversión'],
       sameAs: Object.values(site.social)
     },
     ...schema
   ];
   return `<!doctype html>
-<html lang="es">
+<html lang="${english ? 'en' : 'es'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -124,9 +140,9 @@ function shell({ site, navigation, footerData, title, description, path, body, s
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
-  <link rel="canonical" href="${canonical}">
+  <link rel="canonical" href="${canonical}">${alternateLinks ? '\n  ' + alternateLinks : ''}
   <link rel="icon" href="/assets/images/favicon.png" sizes="64x64">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="manifest" href="${english ? '/en/manifest.webmanifest' : '/manifest.webmanifest'}">
   <meta property="og:type" content="${type}">
   <meta property="og:locale" content="${site.locale}">
   <meta property="og:site_name" content="${esc(site.name)}">
@@ -134,19 +150,18 @@ function shell({ site, navigation, footerData, title, description, path, body, s
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${absolute(site, site.ogImage)}">
-  <meta property="og:image:alt" content="Edevis Raga, desarrollo web, marca y marketing digital">
+  <meta property="og:image:alt" content="${english ? 'Edevis Raga, web design and digital marketing' : 'Edevis Raga, desarrollo web, marca y marketing digital'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${absolute(site, site.ogImage)}">
-  ${article ? `<meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}">` : ''}
-  <link rel="preload" href="${site.cssAsset || '/assets/css/styles.css'}" as="style">
+${article ? `  <meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}">\n` : ''}  <link rel="preload" href="${site.cssAsset || '/assets/css/styles.css'}" as="style">
   <link rel="stylesheet" href="${site.cssAsset || '/assets/css/styles.css'}">
   ${schemas.map((item) => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   ${site.analyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date);gtag('config','${site.analyticsId}',{anonymize_ip:true});</script>` : ''}
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <a class="skip-link" href="#main-content">${english ? 'Skip to content' : 'Saltar al contenido'}</a>
   ${header(site, navigation, path)}
   <main id="main-content">${body}</main>
   ${footer(site, footerData)}

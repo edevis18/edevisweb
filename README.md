@@ -76,3 +76,12 @@ sin perder CSS, JavaScript, imágenes o navegación, y también funciona publica
 2. Conserva `CNAME` si utilizas GitHub Pages.
 3. Publica el sitio.
 4. Revisa `sitemap.xml` en Google Search Console después de cambios de URLs o contenido.
+
+## English version
+
+Spanish URLs remain at the root. English pages are under `/en/`.
+Edit English copy in `data/en/` and its templates in `src/english.mjs`.
+The English route inventory names each Spanish counterpart explicitly.
+The build adds reciprocal language tags to matched pages and adds both versions
+to the sitemap. The English website design page has no direct Spanish equivalent.
+Run `npm run build` and `npm run check` before publishing.
