@@ -137,8 +137,8 @@ function shell({ site, navigation, footerData, title, description, path, body, s
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${absolute(site, site.ogImage)}">
   ${article ? `<meta property="article:published_time" content="${article.published}"><meta property="article:modified_time" content="${article.updated}">` : ''}
-  <link rel="preload" href="/assets/css/styles.css" as="style">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="preload" href="/assets/css/styles.css${["/", "/blog/", "/portafolio/"].includes(path) ? "?v=203c0110" : ""}" as="style">
+  <link rel="stylesheet" href="/assets/css/styles.css${["/", "/blog/", "/portafolio/"].includes(path) ? "?v=203c0110" : ""}">
   ${schemas.map((item) => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   ${site.analyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date);gtag('config','${site.analyticsId}',{anonymize_ip:true});</script>` : ''}
 </head>
@@ -221,7 +221,7 @@ export function renderSolutionPage(ctx, page) {
 function renderPostCard(post, headingTag = 'h3') {
   const heading = headingTag === 'h2' ? 'h2' : 'h3';
   const path = `/blog/${post.slug}/`;
-  return `<article class="article-card reveal"><img class="article-cover" src="${esc(post.coverImage)}" width="800" height="480" loading="lazy" decoding="async" alt=""><div class="article-card-body"><div class="article-meta"><span>${esc(post.category)}</span><small>${esc(post.readTime)}</small></div><${heading}>${esc(post.title)}</${heading}><p>${esc(post.description)}</p><div class="card-actions"><a class="button button-small" href="${path}" aria-label="Leer artículo: ${esc(post.title)}">Leer artículo ${icons.arrow}</a></div></div></article>`;
+  return `<article class="article-card reveal"><img class="article-cover" src="${esc(post.coverImage)}?v=203c0110" width="800" height="480" loading="lazy" decoding="async" alt=""><div class="article-card-body"><div class="article-meta"><span>${esc(post.category)}</span><small>${esc(post.readTime)}</small></div><${heading}>${esc(post.title)}</${heading}><p>${esc(post.description)}</p><div class="card-actions"><a class="button button-small" href="${path}" aria-label="Leer artículo: ${esc(post.title)}">Leer artículo ${icons.arrow}</a></div></div></article>`;
 }
 
 export function renderBlogIndex(ctx) {
