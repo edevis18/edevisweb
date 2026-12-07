@@ -80,7 +80,12 @@ sin perder CSS, JavaScript, imágenes o navegación, y también funciona publica
 ## English version
 
 Spanish URLs remain at the root. English pages are under `/en/`.
-Edit English copy in `data/en/` and its templates in `src/english.mjs`.
+Paired pages share their component markup with Spanish. Translated body copy is
+in `data/en/mirror-copy.json`; English SEO descriptions and routes are in
+`data/en/`. The dedicated English-only design page uses `src/english.mjs`.
+When Spanish copy changes, add the new English translation to the catalog.
+The build rejects missing translations and the checker compares visual structure
+for every paired route, including the shared icons and image assets.
 The English route inventory names each Spanish counterpart explicitly.
 The build adds reciprocal language tags to matched pages and adds both versions
 to the sitemap. The English website design page has no direct Spanish equivalent.

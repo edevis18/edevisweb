@@ -3,6 +3,7 @@ import { join, relative, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { englishPages, languagePairs } from '../src/english.mjs';
+import { mainBody } from '../src/localize-body.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -110,6 +111,20 @@ for (const url of indexedSet) {
 }
 
 if (indexed.filter(url => new URL(url).pathname.startsWith('/en/')).length !== englishPages.length) errors.push('Falta una URL inglesa en el sitemap');
+
+// Compare tag structure, classes, icons and assets without requiring identical text lengths.
+const mirroredStructure = html => [...mainBody(html).matchAll(/<(\/?[a-z][\w:-]*)([^>]*)>/gi)].map(([,tag,attrs]) => {
+  const details = [...attrs.matchAll(/\b(class|id|viewBox|d)="([^"]*)"/g)].map(([,key,val])=>key+'='+val);
+  const image = tag==='img' ? attrs.match(/\bsrc="([^"]+)"/)?.[1].replace(/^(?:\.\.?\/)+/,'') || '' : '';
+  return [tag,details,image];
+});
+for (const page of englishPages) {
+  if (!page.es) continue;
+  const [es,en] = await Promise.all([page.es,page.path].map(url=>readFile(join(root,url.slice(1),'index.html'),'utf8')));
+  if (JSON.stringify(mirroredStructure(es)) !== JSON.stringify(mirroredStructure(en))) {
+    errors.push(`${page.path}: su estructura visual diverge de ${page.es}`);
+  }
+}
 
 if (htmlFiles.length < 25) errors.push(`Solo se generaron ${htmlFiles.length} páginas HTML`);
 

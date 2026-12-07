@@ -92,7 +92,9 @@ function makeLocalPathsRelative(html, path) {
     .replace(/(content="0;url=)(\/[^"]*)"/g, (_, start, value) => `${start}${convert(value)}"`);
 }
 
+const currentMarkup = new Map();
 async function writeRoute(path, html) {
+  currentMarkup.set(path, html);
   const destination = path === '/'
     ? join(root, 'index.html')
     : path.endsWith('.html')
@@ -120,7 +122,10 @@ for (const [slug, target] of Object.entries(legacyBlogRedirects)) await writeRou
 await writeRoute('/politica-de-privacidad/', renderLegal(ctx, 'privacy'));
 await writeRoute('/terminos-de-servicio/', renderLegal(ctx, 'terms'));
 await writeRoute('/404.html', render404(ctx));
-for (const page of englishPages) await writeRoute(page.path, renderEnglish(page, ctx.site, posts));
+const englishCopy = await load('en/mirror-copy.json');
+for (const page of englishPages) {
+  await writeRoute(page.path, renderEnglish(page, ctx.site, posts, currentMarkup.get(page.es), englishCopy));
+}
 
 const routePaths = [
   '/',
