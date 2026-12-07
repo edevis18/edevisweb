@@ -698,3 +698,21 @@ body small { font-size: 20px !important; line-height: 1.55; }
   font-weight: 500 !important;
 }
 .testimonial-card blockquote { line-height: 1.65; }
+
+/* Card actions stay visible without relying on hover. */
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding-top: .9rem; }
+.card-actions .button { max-width: 100%; white-space: normal; text-align: center; }
+.card-actions .button svg { flex: 0 0 19px; }
+.brand-service-grid .feature-card, .personal-projects .project-card { display: flex; flex-direction: column; }
+.brand-service-grid .card-actions, .personal-projects .card-actions { margin-top: auto; }
+.personal-projects .project-body { display: flex; flex: 1; flex-direction: column; }
+.article-card { min-width: 0; min-height: 0; overflow: hidden; padding: 0; }
+.article-cover { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.article-card-body { display: flex; flex: 1; flex-direction: column; padding: clamp(1.1rem, 3vw, 1.55rem); }
+.article-card-body :is(h2,h3) { margin: .85rem 0 .6rem; font-size: clamp(1.28rem, 2vw, 1.55rem); line-height: 1.22; }
+.article-card-body .article-meta { flex-wrap: wrap; }
+.article-card-body .article-meta span { max-width: none; }
+.article-card-body .card-actions { margin-top: auto; }
+@media (max-width: 480px) {
+  .card-actions .button { width: 100%; }
+}
