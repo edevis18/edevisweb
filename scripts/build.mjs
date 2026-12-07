@@ -44,7 +44,7 @@ const legacyBlogRedirects = {
   'cuanto-tarda-desarrollo-landing-page': '/blog/cuanto-cuesta-crear-landing-page-profesional/',
   'errores-que-landing-page-no-convierta': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
   'como-crear-landing-page-para-vender-servicios': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
-  'landing-page-para-whatsapp-estructura-ejemplos': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
+  'landing-page-para-whatsapp-estructura-ejemplos': '/landing-pages/para-whatsapp/',
   'ejemplos-landing-pages-para-profesionales': '/blog/landing-page-o-pagina-web-cual-necesita-mi-negocio/'
 };
 
@@ -128,7 +128,7 @@ const routePaths = [
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routePaths.map((path) => `  <url><loc>${site.siteUrl}${path}</loc><lastmod>2026-09-01</lastmod></url>`).join('\n')}
+${routePaths.map((path) => `  <url><loc>${site.siteUrl}${path}</loc></url>`).join('\n')}
 </urlset>\n`;
 await writeFile(join(root, 'sitemap.xml'), sitemap, 'utf8');
 

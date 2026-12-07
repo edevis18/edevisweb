@@ -48,6 +48,43 @@ for (const item of requiredFiles) {
   try { await stat(join(root, item)); } catch { errors.push(`Falta archivo requerido: ${item}`); }
 }
 
+// The sitemap and generated HTML must agree about what Google should index.
+const { siteUrl } = JSON.parse(await readFile(join(root, 'data/site.json'), 'utf8'));
+const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+const indexed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((entry) => entry[1]);
+const indexedSet = new Set(indexed);
+if (!indexed.length) errors.push('El sitemap no contiene URLs');
+if (indexed.length !== indexedSet.size) errors.push('El sitemap contiene URLs duplicadas');
+
+const indexableHtml = new Set();
+for (const file of htmlFiles) {
+  const html = await readFile(file, 'utf8');
+  const path = '/' + relative(root, file).split('\\').join('/').replace(/(^|\/)index\.html$/, '$1');
+  const url = new URL(path, siteUrl).href;
+  const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
+  const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1] || '';
+  const redirect = html.match(/<meta http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
+
+  if (canonicals.length !== 1) errors.push(`${path}: se esperaba una sola URL canónica`);
+  if (redirect) {
+    const target = new URL(redirect, url).href;
+    if (!indexedSet.has(target)) errors.push(`${path}: redirección a destino ausente del sitemap: ${target}`);
+    if (target === url || canonicals[0] !== target) errors.push(`${path}: redirección circular o canónica inconsistente`);
+    if (indexedSet.has(url)) errors.push(`${path}: una redirección no debe estar en el sitemap`);
+    continue;
+  }
+  if (robots.split(',').some((token) => token.trim().toLowerCase() === 'noindex')) {
+    if (indexedSet.has(url)) errors.push(`${path}: una página noindex está en el sitemap`);
+    continue;
+  }
+  indexableHtml.add(url);
+  if (canonicals[0] !== url) errors.push(`${path}: canónica diferente de ${url}`);
+  if (!indexedSet.has(url)) errors.push(`${path}: página indexable ausente del sitemap`);
+}
+for (const url of indexedSet) {
+  if (!indexableHtml.has(url)) errors.push(`Sitemap: ${url} no corresponde a una página canónica indexable`);
+}
+
 if (htmlFiles.length < 25) errors.push(`Solo se generaron ${htmlFiles.length} páginas HTML`);
 
 if (errors.length) {

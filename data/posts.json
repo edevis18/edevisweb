@@ -112,9 +112,9 @@
     "description": "Comparativa completa entre landing page y sitio web para decidir qué estructura necesitas según tus objetivos, servicios, SEO, campañas y etapa del negocio.",
     "keyword": "landing page vs página web",
     "published": "2026-08-13",
-    "updated": "2026-09-01",
+    "updated": "2026-12-07",
     "readTime": "13 min",
-    "intro": "Una landing page y un sitio web no compiten. Son herramientas distintas y elegir bien depende de lo que necesitas que ocurra. En esta guía te explico cómo separo ambos escenarios cuando un cliente llega con la duda de si necesita una sola página enfocada en conversión o un sitio con varias secciones y objetivos.",
+    "intro": "Si quieres que el visitante haga una sola cosa, como pedir una cita, empieza con una landing page. Si necesita explorar varios servicios, conocer tu negocio y encontrar distintas formas de contactarte, te conviene un sitio web. Aquí te muestro cuándo elegir cada formato.",
     "sections": [
       {
         "heading": "1. La diferencia principal está en el objetivo, no en la cantidad de páginas",
@@ -203,17 +203,35 @@
         "a": "Una landing con alcance claro suele publicarse antes, pero el plazo depende de contenido, diseño, integraciones y revisiones."
       }
     ],
-    "relatedPage": "/landing-pages/"
+    "relatedPage": "/landing-pages/",
+    "relatedLabel": "Explorar mis servicios de landing pages",
+    "comparisonRows": [
+      [
+        "Objetivo",
+        "Conseguir una acción concreta.",
+        "Presentar el negocio y responder a varias necesidades."
+      ],
+      [
+        "Contenido",
+        "Una oferta, pruebas de confianza y una llamada a la acción.",
+        "Varias páginas para servicios, portafolio, contacto y, si aporta valor, blog."
+      ],
+      [
+        "Ejemplo",
+        "Una campaña de fotografía que lleva a pedir disponibilidad.",
+        "Un estudio que ofrece fotografía, video y alquiler de equipos."
+      ]
+    ]
   },
   {
     "slug": "cuanto-cuesta-crear-landing-page-profesional",
-    "title": "¿Cuánto cuesta una página web o landing page profesional en 2026?",
-    "description": "Guía para entender cuánto puede costar una página web o landing page profesional, qué factores cambian el precio y cómo comparar propuestas sin elegir solo por el número final.",
-    "keyword": "cuánto cuesta una página web o landing page profesional",
+    "title": "Cómo comparar presupuestos de landing pages sin pagar de más",
+    "description": "Compara propuestas de landing pages con una lista práctica: diseño, contenido, integraciones, mantenimiento, revisiones y entrega de archivos.",
+    "keyword": "comparar presupuestos de landing pages",
     "published": "2026-08-13",
-    "updated": "2026-09-01",
+    "updated": "2026-12-07",
     "readTime": "15 min",
-    "intro": "Preguntar cuánto cuesta una web es parecido a preguntar cuánto cuesta remodelar un local: necesitas conocer el alcance. Aun así, sí existen criterios que permiten entender por qué una propuesta cuesta más que otra. Aquí te explico qué estoy considerando cuando preparo un presupuesto y qué deberías revisar antes de contratar.",
+    "intro": "Dos presupuestos pueden decir «diseño de landing page» y cubrir trabajos muy distintos. Antes de elegir, compara qué vas a recibir, qué se paga aparte y quién mantiene la página después de publicarla. Te explico qué pedir por escrito.",
     "sections": [
       {
         "heading": "1. El precio no depende únicamente del número de secciones",
@@ -280,11 +298,11 @@
         ]
       },
       {
-        "heading": "9. Rangos y una referencia práctica",
+        "heading": "9. Pide un presupuesto desglosado",
         "paragraphs": [
-          "No existe un precio universal porque los mercados y alcances cambian. Una landing simple basada en contenido listo puede tener un costo muy distinto a una página personalizada con estrategia, copy, integración y medición.",
-          "En mi sitio publico un precio inicial como referencia para proyectos de landing page, pero la propuesta final depende de lo que realmente necesites. Prefiero explicar el alcance antes de dar una cifra que luego cambie por elementos que no se conversaron.",
-          "Si estás pidiendo varios presupuestos, prepara un mismo resumen para todos: objetivo, público, páginas o secciones, idiomas, integraciones, fecha deseada, materiales disponibles y ejemplos de referencia. Obtendrás comparaciones mucho más útiles."
+          "Pide que el presupuesto separe el trabajo inicial de los costos recurrentes. Por ejemplo: diseño y desarrollo, redacción, integraciones, dominio, hosting y mantenimiento.",
+          "Pregunta qué entregables, rondas de cambios y pruebas están incluidos. Si necesitas una referencia para mi servicio, consulta la página de precios de landing pages.",
+          "Usa el mismo resumen para pedir todas las cotizaciones: oferta, público, idiomas, fecha, materiales e integraciones. Así podrás comparar propuestas con el mismo alcance."
         ]
       },
       {
@@ -318,6 +336,7 @@
         "a": "Explica objetivo, audiencia, idiomas, integraciones, contenido disponible, fecha deseada y ejemplos. Cuanto más claro sea el alcance, más precisa será la propuesta."
       }
     ],
-    "relatedPage": "/precios-landing-page/"
+    "relatedPage": "/precios-landing-page/",
+    "relatedLabel": "Ver precios de landing pages"
   }
 ]
