@@ -229,20 +229,20 @@
   },
   {
     "slug": "cuanto-cuesta-crear-landing-page-profesional",
-    "title": "Cómo comparar presupuestos de landing pages sin pagar de más",
-    "description": "Compara propuestas de landing pages con una lista práctica: diseño, contenido, integraciones, mantenimiento, revisiones y entrega de archivos.",
-    "keyword": "comparar presupuestos de landing pages",
+    "title": "¿Cuánto cuesta una landing page profesional?",
+    "description": "Diseño landing pages profesionales desde US$250. Te explico qué cambia el precio, qué pedir en el presupuesto y cómo solicitar una cotización.",
+    "keyword": "Precios de landing pages",
     "published": "2026-08-13",
-    "updated": "2026-12-07",
+    "updated": "2026-12-17",
     "readTime": "15 min",
-    "intro": "Dos presupuestos pueden decir «diseño de landing page» y cubrir trabajos muy distintos. Antes de elegir, compara qué vas a recibir, qué se paga aparte y quién mantiene la página después de publicarla. Te explico qué pedir por escrito.",
+    "intro": "Diseño landing pages profesionales desde US$250. Ese es el precio inicial de mi servicio, no una tarifa fija para todos los proyectos. El monto final depende de si ya tienes los textos y las imágenes, cuántos idiomas necesitas y qué herramientas debe conectar la página.",
     "sections": [
       {
-        "heading": "1. El precio no depende únicamente del número de secciones",
+        "heading": "1. Qué cambia el precio de una landing page",
         "paragraphs": [
-          "Dos landing pages con seis secciones pueden requerir cantidades de trabajo muy diferentes. Una puede llegar con textos, identidad y fotografías listas; la otra puede necesitar definir la oferta, reorganizar el mensaje, crear recursos visuales e integrar un sistema de reservas.",
-          "Por eso no uso la cantidad de bloques como única medida. El alcance real incluye estrategia, contenido, diseño, desarrollo, integraciones, pruebas, publicación y soporte acordado.",
-          "También influye el nivel de personalización. Adaptar una plantilla existente no es lo mismo que construir una experiencia propia alrededor de una marca y su proceso comercial."
+          "Si tienes una oferta clara, entregas los textos y las imágenes y solo necesitas que el visitante te escriba por WhatsApp, el alcance es más sencillo. Esa es la clase de proyecto para la que tiene sentido consultar mi precio de partida.",
+          "Si quieres captar reservas en español e inglés, hay que trabajar el contenido y revisar el recorrido en ambos idiomas. Si además necesitas integrar una agenda o un CRM, hay que configurar la conexión y probar que las solicitudes lleguen bien. Esos trabajos se cotizan según su alcance.",
+          "El número de secciones por sí solo no explica el precio. Al comparar propuestas, verifica qué trabajo de contenido, diseño, desarrollo, publicación y pruebas incluye cada una."
         ]
       },
       {
@@ -320,8 +320,8 @@
     ],
     "faqs": [
       {
-        "q": "¿Cuál es el precio mínimo de una landing page?",
-        "a": "Depende del profesional, mercado y alcance. Un proyecto con contenido listo y pocas integraciones puede costar menos que uno personalizado con estrategia, copy, analítica e integraciones."
+        "q": "¿Cuál es tu precio inicial para diseñar una landing page?",
+        "a": "Mi servicio parte de US$250. Para confirmar el precio de tu caso, reviso qué materiales ya tienes, los idiomas, las integraciones y el alcance de publicación y soporte."
       },
       {
         "q": "¿El dominio y el hosting están incluidos?",
@@ -341,8 +341,9 @@
       }
     ],
     "relatedPage": "/precios-landing-page/",
-    "relatedLabel": "Ver precios de landing pages",
+    "relatedLabel": "Ver qué incluye y pedir cotización",
     "category": "Presupuestos",
-    "coverImage": "/assets/images/blog-comparar-presupuestos.svg"
+    "coverImage": "/assets/images/blog-comparar-presupuestos.svg",
+    "introCta": true
   }
 ]

@@ -30,8 +30,8 @@ export const articles = [
  },
  {
   es:'cuanto-cuesta-crear-landing-page-profesional',slug:'compare-landing-page-quotes',category:'Pricing',cover:'comparar-presupuestos',
-  title:'How to Compare Landing Page Quotes Without Overpaying',
-  intro:'Two quotes can both say “landing page design” and include very different work. Compare scope, integrations, ongoing costs and ownership before comparing the price.',
+  title:'How Much Does a Professional Landing Page Cost?',
+  intro:'I design professional landing pages starting at US$250. See what affects the price, what a quote should cover and how to request one.',
   sections:[
    ['Compare the work before design','Ask who defines the offer, organizes the content and prepares the page structure. Ask whether you provide the text and images or the quote includes writing and research.'],
    ['Know what kind of design you are buying','A template can be appropriate when the content is simple. Custom design is more useful when the offer, branding or customer journey needs a tailored layout.'],
