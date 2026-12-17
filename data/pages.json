@@ -185,10 +185,10 @@
   },
   {
     "path": "/landing-pages/para-whatsapp/",
-    "title": "Landing Page con WhatsApp para Negocios | Edevis Raga",
-    "description": "Landing pages con WhatsApp, mensajes predeterminados y estructura de conversión para facilitar consultas desde dispositivos móviles.",
+    "title": "Landing Page para WhatsApp: Estructura y Ejemplos | Edevis Raga",
+    "description": "Mira cómo estructurar una landing page para WhatsApp, con ejemplos de botones y mensajes para cotizaciones y reservas.",
     "eyebrow": "Contacto directo y medible",
-    "h1": "Landing Pages con WhatsApp para Convertir Interés en Conversaciones",
+    "h1": "Landing page para WhatsApp: estructura y ejemplos",
     "lead": "Presenta primero la información que el prospecto necesita y permite que continúe la conversación en WhatsApp con un mensaje contextualizado.",
     "problemTitle": "Un botón flotante no sustituye una estrategia",
     "problemText": "WhatsApp funciona mejor cuando la persona llega con contexto: ya entendió la oferta, revisó preguntas comunes y sabe qué información enviar. La landing prepara esa conversación y permite medir qué llamados a la acción funcionan.",
@@ -196,9 +196,13 @@
       { "title": "Mensaje predeterminado", "text": "El clic puede abrir una conversación con un texto inicial relacionado con la oferta consultada." },
       { "title": "Menos preguntas repetidas", "text": "La página responde precio orientativo, alcance, proceso y tiempos antes del contacto." },
       { "title": "Experiencia móvil", "text": "Botones accesibles, visibles y ubicados en momentos naturales del recorrido." },
-      { "title": "Clics medibles", "text": "Analytics registra cuántas personas iniciaron el contacto y desde qué bloque." }
+      { "title": "Clics medibles", "text": "Analytics registra qué botones abren WhatsApp. Un clic no confirma que alguien haya enviado el mensaje." }
     ],
     "deliverables": ["Botones contextuales", "Mensaje inicial configurable", "CTA móvil fijo opcional", "Preguntas frecuentes", "Datos de atención", "Eventos de clic", "Diseño responsive", "Pruebas en dispositivos"],
+    "whatsappExamples": [
+      ["Pedir cotización: instalación de aire acondicionado", "Muestra qué incluye la instalación, dónde atiendes y qué puede cambiar el presupuesto. Pon el botón después del alcance y repítelo al final.", "Botón: «Pedir cotización por WhatsApp».", "Mensaje inicial: «Hola, quiero cotizar una instalación de aire acondicionado en [zona]. El equipo es de [capacidad, si la conozco] y me gustaría instalarlo el [fecha aproximada]».", "Para empezar, basta con la zona, el tipo de equipo y el plazo. Pide fotos o la dirección exacta solo si hacen falta para cotizar."],
+      ["Consultar una reserva: sesión de fotos", "Muestra la duración, el precio orientativo y qué incluye la sesión. Pon el botón junto al paquete, antes de las preguntas frecuentes.", "Botón: «Consultar disponibilidad por WhatsApp».", "Mensaje inicial: «Hola, me interesa una sesión de fotos de [tipo] para [número] personas. ¿Hay disponibilidad el [día] por la [mañana/tarde]?»", "Pide tipo de sesión, fecha y número de personas. Aclara que la reserva solo queda confirmada cuando el negocio responde."]
+    ],
     "faqs": [
       { "q": "¿El número queda visible para robots?", "a": "Se puede utilizar un enlace directo y aplicar medidas básicas contra recolección automática, aunque ningún dato publicado en una web puede considerarse completamente privado." },
       { "q": "¿Puede usar WhatsApp Business?", "a": "Sí. El enlace funciona con WhatsApp y WhatsApp Business según la aplicación instalada por el visitante." },
