@@ -48,7 +48,7 @@ const [cssAsset, jsAsset] = await Promise.all([
   versionAsset('css', 'styles', 'css'),
   versionAsset('js', 'main', 'js')
 ]);
-const ctx = { site: { ...site, cssAsset, jsAsset, languagePairs }, navigation, footerData, pages, posts, portfolio, testimonials };
+const ctx = { site: { ...site, whatsappUrl: `https://wa.me/${site.whatsappNumber}`, cssAsset, jsAsset, languagePairs }, navigation, footerData, pages, posts, portfolio, testimonials };
 
 const legacyBlogRedirects = {
   'como-vender-ebook-con-landing-page': '/blog/que-debe-tener-landing-page-para-captar-clientes/',

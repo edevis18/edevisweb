@@ -87,9 +87,7 @@ function footer(site, footerData) {
   const home = english ? '/en/' : '/';
   const message = english ? 'Hi Edevis, I would like to discuss a web project.' : 'Hola Edevis, tengo un proyecto y quiero conversar contigo.';
   const { phoneLabel, location } = site.footerContact;
-  // The printed Venezuelan mobile number retains its domestic prefix; WhatsApp needs international digits.
-  const whatsAppDigits = phoneLabel.replace(/\D/g,'').replace(/^580(?=4)/,'58');
-  const footerContacts = `<li><a class="footer-contact-item" href="https://wa.me/${whatsAppDigits}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: ${esc(phoneLabel)}" data-track="whatsapp_footer">${icons.phone}<span>${esc(phoneLabel)}</span></a></li>
+  const footerContacts = `<li><a class="footer-contact-item" href="${site.whatsappUrl}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: ${esc(phoneLabel)}" data-track="whatsapp_footer">${icons.phone}<span>${esc(phoneLabel)}</span></a></li>
           <li><span class="footer-contact-item">${icons.pin}<span>${esc(location)}</span></span></li>
           <li><a class="footer-contact-item" href="mailto:${esc(site.email)}">${icons.mail}<span>${esc(site.email)}</span></a></li>`;
   return `<footer class="site-footer">
