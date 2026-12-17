@@ -69,9 +69,32 @@ function onlyEnglishPage(p,site){
     ['Website or landing page?','Choose a full website to give several services their own space. For one offer or an ad campaign, a landing page may be simpler. If your clients use English and Spanish, we can plan both languages.']
   ])+actions(btn(land,'Explore landing page design',true),btn(land+'bilingual/','See bilingual design',true)))+workGrid()+cta(site);
 }
+function refineEnglishPricing(body, site) {
+  const heroEnd = '</p></div></section><section class="section"><div class="container pricing-grid">';
+  const track = 'data-track="request_quote_click"';
+  const stageg = work.find(project => project.id === 'stageg');
+  const scope = '<p>For one offer, with copy and images ready. I design and build the page, make it work on mobile, and publish it with a contact form or WhatsApp button.</p>';
+  const next = actions(
+    btn(en+'contact/', 'Get a landing page quote', false, track),
+    btn(stageg.target, 'See StageG Photos in Houston', true)
+  ).replace('<div class="hero-actions">', '<div class="hero-actions" data-english-pricing-actions>');
+  if (!body.includes(heroEnd)) throw new Error('English pricing hero changed');
+  return body
+    .replace(heroEnd, '</p>'+next+heroEnd.slice(4))
+    .replace('<h1>How Much Does a Professional Landing Page Cost?</h1>', '<h1>Landing Page Pricing and Quotes</h1>')
+    .replace('<p>For one main offer, with content ready and a clear next step.</p>', scope)
+    .replace('>Request a proposal ', '>Get a landing page quote ')
+    .replace('>Tell me about your project ', '>Get a landing page quote ')
+    .replace('What to review in your quote', 'What should a landing page quote include?')
+    .replace('Have something in mind?', 'Request a quote for your project')
+    .replace('Tell me what you want to build, improve or communicate. I’ll review the idea with you and suggest the next useful step.', 'Tell me what you sell, what visitors should do on the page and whether you already have copy and photos. If you need booking, checkout or a second language, mention that so I can quote it separately.')
+    .replace(/<a class="button button-ghost" href="https:\/\/wa\.me\/[^"]+"[^>]*>Message me on WhatsApp<\/a>/, btn('mailto:'+site.email+'?subject=Landing%20page%20quote', 'Email me about your project', true));
+}
 export function renderEnglish(p,site,originalPosts,spanishMarkup,dictionary) {
   const englishSite={...site,language:'en',locale:'en_US',availability:'I work remotely with clients worldwide.'};
   const original=p.post ? originalPosts.find(o=>o.slug===p.post.es) : undefined;
   const schema=p.post ? [{ '@context':'https://schema.org','@type':'Article',headline:p.title, description:p.intro,inLanguage:'en',datePublished:original?.published, mainEntityOfPage:site.siteUrl+p.path, image:site.siteUrl+img+'blog-'+p.post.cover+'.svg', author:{'@id':site.siteUrl+'/#person'} }] : [];
-  return shell({site:englishSite,navigation:nav,footerData:foot,title:p.title+' | Edevis Raga',description:p.intro,path:p.path,body:p.es ? localizeBody(spanishMarkup,dictionary,languagePairs,p.path) : onlyEnglishPage(p,englishSite),type:p.post?'article':'website',article:original,schema});
+  let body=p.es ? localizeBody(spanishMarkup,dictionary,languagePairs,p.path) : onlyEnglishPage(p,englishSite);
+  if (p.path===en+'pricing/') body=refineEnglishPricing(body,englishSite);
+  return shell({site:englishSite,navigation:nav,footerData:foot,title:p.title+' | Edevis Raga',description:p.intro,path:p.path,body,type:p.post?'article':'website',article:original,schema});
 }

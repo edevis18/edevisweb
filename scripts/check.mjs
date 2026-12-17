@@ -121,7 +121,19 @@ const mirroredStructure = html => [...mainBody(html).matchAll(/<(\/?[a-z][\w:-]*
 for (const page of englishPages) {
   if (!page.es) continue;
   const [es,en] = await Promise.all([page.es,page.path].map(url=>readFile(join(root,url.slice(1),'index.html'),'utf8')));
-  if (JSON.stringify(mirroredStructure(es)) !== JSON.stringify(mirroredStructure(en))) {
+  // The English pricing page has its own two-link hero action group.
+  let enParity = en;
+  if (page.path === '/en/pricing/') {
+    const pricingActions = /<div class="hero-actions" data-english-pricing-actions>([\s\S]*?)<\/div>/;
+    const heroLinks = en.match(pricingActions)?.[1] ?? '';
+    if (!heroLinks.includes('href="../../en/contact/" data-track="request_quote_click"') ||
+        !heroLinks.includes('href="../../en/portfolio/#stageg"') ||
+        !en.includes('Get a landing page quote') || !en.includes('from US$250')) {
+      errors.push(`${page.path}: faltan la cotización, el precio inicial o el caso de Houston`);
+    }
+    enParity = en.replace(pricingActions, '');
+  }
+  if (JSON.stringify(mirroredStructure(es)) !== JSON.stringify(mirroredStructure(enParity))) {
     errors.push(`${page.path}: su estructura visual diverge de ${page.es}`);
   }
 }
