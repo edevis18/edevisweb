@@ -837,3 +837,23 @@ body small { font-size: 20px !important; line-height: 1.55; }
   .about-copy h1, .post-header h1 { overflow-wrap: anywhere; }
   .about-copy .button, .post-header .button { max-width: 100%; white-space: normal; text-align: center; }
 }
+
+/* Matching actions, with one clear primary choice. */
+.format-card { display: flex; flex-direction: column; min-width: 0; }
+.format-card-action { margin-top: auto; padding-top: 1.1rem; }
+.format-card .format-card-button {
+  display: flex; justify-content: space-between; width: 100%; min-height: 60px;
+  padding: .7rem 1rem; gap: .75rem; border-radius: 15px;
+  font-size: 1rem; font-weight: 400; line-height: 1.3; text-align: start;
+  white-space: normal; transition: background-color 240ms cubic-bezier(.4,0,.2,1),
+    border-color 240ms cubic-bezier(.4,0,.2,1), transform 240ms cubic-bezier(.4,0,.2,1);
+}
+.format-card-button:not(.button-ghost) { background: var(--primary); color: #fff; border-color: var(--primary); }
+.format-card-button:not(.button-ghost):hover { background: #570589; border-color: #570589; }
+.format-card-button.button-ghost { border-color: var(--primary); color: var(--primary); }
+.format-card-button > span { min-width: 0; overflow-wrap: anywhere; }
+.format-card-button svg { flex: 0 0 19px; }
+.format-card-button:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .format-card .format-card-button { transition: none; transform: none; }
+}
