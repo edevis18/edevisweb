@@ -38,25 +38,6 @@
       "icon": "briefcase"
     },
     {
-      "label": "Cursos Gratis",
-      "url": "/cursos-gratis/",
-      "icon": "book",
-      "children": [
-        {
-          "label": "Ver todos los cursos",
-          "url": "/cursos-gratis/"
-        },
-        {
-          "label": "Curso ChatGPT",
-          "url": "/cursos-gratis/chatgpt/"
-        },
-        {
-          "label": "Curso HTML Básico",
-          "url": "/cursos-gratis/html-basico/"
-        }
-      ]
-    },
-    {
       "label": "Sobre mí",
       "url": "/sobre-mi/",
       "icon": "user"

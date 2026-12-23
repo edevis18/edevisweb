@@ -14,8 +14,6 @@ import {
   renderPricing,
   renderAbout,
   renderContact,
-  renderCoursesHub,
-  renderCourse,
   renderAdditionalServicesHub,
   renderAdditionalService,
   renderLegal,
@@ -116,8 +114,6 @@ await writeRoute('/casos-de-exito/', renderCases(ctx));
 await writeRoute('/casos-de-exito/dabar-landing-page-ebooks/', renderDabarCase(ctx));
 await writeRoute('/sobre-mi/', renderAbout(ctx));
 await writeRoute('/contacto/', renderContact(ctx));
-await writeRoute('/cursos-gratis/', renderCoursesHub(ctx, offerings.courses));
-for (const course of offerings.courses) await writeRoute(`/cursos-gratis/${course.slug}/`, renderCourse(ctx, course));
 await writeRoute('/servicios-adicionales/', renderAdditionalServicesHub(ctx, offerings.services));
 for (const service of offerings.services) await writeRoute(`/servicios-adicionales/${service.slug}/`, renderAdditionalService(ctx, service));
 await writeRoute('/blog/', renderBlogIndex(ctx));
@@ -146,8 +142,6 @@ const routePaths = [
   '/casos-de-exito/dabar-landing-page-ebooks/',
   '/sobre-mi/',
   '/contacto/',
-  '/cursos-gratis/',
-  ...offerings.courses.map((course) => `/cursos-gratis/${course.slug}/`),
   '/servicios-adicionales/',
   ...offerings.services.map((service) => `/servicios-adicionales/${service.slug}/`),
   '/blog/',

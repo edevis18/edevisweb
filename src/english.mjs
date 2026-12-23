@@ -1,13 +1,12 @@
 import { shell } from './render.mjs';
 import { core, work } from '../data/en/core.mjs';
 import { landingNiches } from '../data/en/landing.mjs';
-import { courses, services } from '../data/en/resources.mjs';
+import { services } from '../data/en/resources.mjs';
 import { articles } from '../data/en/articles.mjs';
 import { localizeBody } from './localize-body.mjs';
 
 const en = '/en/';
 const land = en + 'landing-page-design/';
-const course = en + 'free-courses/';
 const service = en + 'additional-services/';
 const blog = en + 'blog/';
 const link = (url,label) => ({url,label});
@@ -17,7 +16,6 @@ const nav = {
     {...link(en+'#servicios','Services'),children:[
       link(en+'web-design/','Custom websites'),link(land,'Landing pages'),link(land+'whatsapp/','WhatsApp inquiries'),link(service,'Additional services')]},
     link(en+'pricing/','Pricing'), link(en+'portfolio/','Portfolio'),
-    {...link(course,'Free Courses'),children:[link(course,'See all courses'),link(course+'chatgpt/','ChatGPT course'),link(course+'html-basics/','HTML basics course')]},
     link(en+'about/','About')
   ],
   cta:link(en+'contact/','Contact')
@@ -26,7 +24,7 @@ const foot = {
   summary:'I design and build websites and landing pages for small businesses and professionals. Work directly with me from the first conversation to launch.',
   columns:[
     {title:'Services',links:[link(en+'web-design/','Website design and development'),link(land,'Landing pages'),link(service+'graphic-design/','Graphic design'),link(service+'digital-marketing/','Digital marketing')]},
-    {title:'Explore',links:[link(en+'about/','About'),link(en+'portfolio/','Portfolio'),link(course,'Free courses'),link(blog,'Guides')]},
+    {title:'Explore',links:[link(en+'about/','About'),link(en+'portfolio/','Portfolio'),link(blog,'Guides')]},
     {title:'Information',links:[link(en+'contact/','Contact'),link(en+'privacy-policy/','Privacy policy'),link(en+'terms-of-service/','Terms of service')]}
   ]
 };
@@ -34,10 +32,9 @@ const foot = {
 const mk = (es,path,short,title,intro,more={}) => ({es,path,short,title,intro,...more});
 const corePages=core.map(args=>mk(...args));
 const nichePages=landingNiches.map(([es,slug,title,intro,points])=>mk('/landing-pages/'+es+'/',land+slug+'/',title,title,intro,{type:'niche',points}));
-const coursePages=courses.map(c=>mk('/cursos-gratis/'+c.es+'/',course+c.slug+'/',c.title,c.title,c.intro,{type:'course',sections:c.sections}));
 const servicePages=services.map(c=>mk('/servicios-adicionales/'+c.es+'/',service+c.slug+'/',c.title,c.title,c.intro,{type:'service',sections:c.sections}));
 const postPages=articles.map(c=>mk('/blog/'+c.es+'/',blog+c.slug+'/',c.title,c.title,c.intro,{type:'post',post:c,sections:c.sections}));
-export const englishPages=[...corePages,...nichePages,...coursePages,...servicePages,...postPages];
+export const englishPages=[...corePages,...nichePages,...servicePages,...postPages];
 export const languagePairs=Object.fromEntries(englishPages.filter(p=>p.es).flatMap(p=>[
   [p.es,{es:p.es,en:p.path}],[p.path,{es:p.es,en:p.path}]
 ]));

@@ -18,9 +18,6 @@ La navegación principal incluye:
 - Sobre mí
 - Servicios
 - Proyectos
-- Cursos Gratis
-  - Curso ChatGPT
-  - Curso HTML Básico
 - Servicios Adicionales
   - Diseño Gráfico
   - Anuncios Ads
@@ -48,7 +45,7 @@ El caso de éxito de DABAR mantiene el enlace al proyecto y su página interna d
 - `data/pages.json`: páginas SEO de landing pages.
 - `data/posts.json`: guías activas y sus contenidos.
 - `data/portfolio.json`: proyectos y enlaces externos.
-- `data/offerings.json`: cursos gratuitos y servicios adicionales.
+- `data/offerings.json`: servicios adicionales.
 - `data/testimonials.json`: testimonios.
 
 ## Guías y SEO
@@ -76,6 +73,8 @@ sin perder CSS, JavaScript, imágenes o navegación, y también funciona publica
 2. Conserva `CNAME` si utilizas GitHub Pages.
 3. Publica el sitio.
 4. Revisa `sitemap.xml` en Google Search Console después de cambios de URLs o contenido.
+
+Las seis URLs de cursos (español e inglés) se retiraron del sitio y del sitemap. No se redirigen a un servicio comercial porque no responde a la misma intención. El contenido anterior sigue recuperable desde el historial de Git.
 
 ## English version
 

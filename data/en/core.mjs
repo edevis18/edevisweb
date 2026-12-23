@@ -8,7 +8,6 @@ export const core = [
  ['/casos-de-exito/dabar-landing-page-ebooks/','/en/case-studies/dabar-ebook-landing-page/','DABAR','DABAR: Ebook Landing Page Case Study','How I helped DABAR present an ebook to Spanish-speaking readers and connect its landing page to checkout and campaign measurement.'],
  ['/sobre-mi/','/en/about/','About','About Edevis Raga','I work directly with small businesses and professionals to design websites that make their offer clear and easy to act on.'],
  ['/contacto/','/en/contact/','Contact','Request a Website Quote','Tell me what you want to build. Contact me directly by WhatsApp or email, or prepare a short project brief.'],
- ['/cursos-gratis/','/en/free-courses/','Free courses','Free Courses: ChatGPT and HTML','Learn practical ChatGPT skills or build your first web page with a free HTML basics course.'],
  ['/servicios-adicionales/','/en/additional-services/','Additional services','Graphic Design, Digital Marketing and Creative Services','Explore graphic design, paid advertising, digital marketing strategy and support for music releases.'],
  ['/blog/','/en/blog/','Blog','Web Design and Landing Page Guides','Practical guides for choosing a web format, improving a landing page and comparing design quotes.'],
  ['/politica-de-privacidad/','/en/privacy-policy/','Privacy policy','Privacy Policy','How edevisraga.com handles contact details and site analytics.'],
