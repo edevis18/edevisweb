@@ -127,9 +127,9 @@ for (const page of englishPages) {
     const pricingActions = /<div class="hero-actions" data-english-pricing-actions>([\s\S]*?)<\/div>/;
     const heroLinks = en.match(pricingActions)?.[1] ?? '';
     if (!heroLinks.includes('href="../../en/contact/" data-track="request_quote_click"') ||
-        !heroLinks.includes('href="../../en/portfolio/#stageg"') ||
+        !heroLinks.includes('href="../../en/case-studies/dabar-ebook-landing-page/"') ||
         !en.includes('Get a landing page quote') || !en.includes('from US$250')) {
-      errors.push(`${page.path}: faltan la cotización, el precio inicial o el caso de Houston`);
+      errors.push(`${page.path}: faltan la cotización, el precio inicial o el caso DABAR`);
     }
     enParity = en.replace(pricingActions, '');
   }

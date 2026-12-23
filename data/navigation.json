@@ -11,28 +11,16 @@
       "url": "/#servicios",
       "children": [
         {
-          "label": "Ver todos los servicios",
-          "url": "/#servicios"
+          "label": "Sitios web a medida",
+          "url": "/diseno-web/"
         },
         {
           "label": "Landing pages",
           "url": "/landing-pages/"
         },
         {
-          "label": "Diseño Gráfico",
-          "url": "/servicios-adicionales/diseno-grafico/"
-        },
-        {
-          "label": "Anuncios Ads",
-          "url": "/servicios-adicionales/anuncios-ads/"
-        },
-        {
-          "label": "Publicidad Digital",
-          "url": "/servicios-adicionales/publicidad-digital/"
-        },
-        {
-          "label": "Music Manager",
-          "url": "/servicios-adicionales/music-manager/"
+          "label": "Consultas por WhatsApp",
+          "url": "/landing-pages/para-whatsapp/"
         },
         {
           "label": "Servicios adicionales",
@@ -48,11 +36,6 @@
       "label": "Proyectos",
       "url": "/portafolio/",
       "icon": "briefcase"
-    },
-    {
-      "label": "Blog",
-      "url": "/blog/",
-      "icon": "book"
     },
     {
       "label": "Cursos Gratis",

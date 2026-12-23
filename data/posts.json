@@ -1,114 +1,5 @@
 [
   {
-    "slug": "que-debe-tener-landing-page-para-captar-clientes",
-    "title": "¿Qué debe tener una landing page para convertir visitas en clientes?",
-    "description": "Guía completa para entender qué necesita una landing page que busca captar clientes: propuesta de valor, estructura, confianza, CTA, formularios, velocidad y medición.",
-    "keyword": "qué debe tener una landing page para convertir visitas en clientes",
-    "published": "2026-08-13",
-    "updated": "2026-09-01",
-    "readTime": "14 min",
-    "intro": "Una landing page no convierte porque tenga un diseño llamativo o un botón grande. Convierte mejor cuando ayuda a una persona a entender rápidamente qué ofreces, por qué puede confiar en ti y cuál es el siguiente paso. En esta guía explico cómo pienso esa estructura cuando trabajo una página orientada a captar oportunidades reales, sin fórmulas mágicas ni promesas de resultados garantizados.",
-    "sections": [
-      {
-        "heading": "1. Empieza por una propuesta que se entienda en segundos",
-        "paragraphs": [
-          "El primer bloque tiene una tarea muy concreta: reducir la confusión. Cuando alguien llega desde Google, Instagram, un anuncio, un correo o un enlace de WhatsApp, no debería tener que interpretar frases genéricas para descubrir qué haces. El titular necesita expresar el servicio, el problema que resuelves o el resultado que persigue el cliente con palabras que suenen naturales para esa persona.",
-          "Yo suelo trabajar el hero con cuatro piezas: un titular específico, una explicación breve, un llamado a la acción visible y una señal de confianza. No intento meter toda la información arriba. Lo importante es que el visitante comprenda por qué vale la pena seguir leyendo y qué puede hacer si ya está listo para hablar contigo.",
-          "Evito frases como “soluciones innovadoras” o “llevamos tu negocio al siguiente nivel” cuando no explican nada concreto. Pueden sonar bien, pero sirven para casi cualquier empresa. Una propuesta útil debe poder diferenciar tu oferta de otra en pocos segundos."
-        ]
-      },
-      {
-        "heading": "2. Ordena el contenido según las dudas del cliente",
-        "paragraphs": [
-          "Una landing page funciona mejor cuando la secuencia responde preguntas en el mismo orden en que aparecen en la mente del visitante. Primero entiende la oferta. Después quiere saber si esa oferta es para él, qué incluye, cómo funciona, cuánto riesgo existe y qué debe hacer para continuar.",
-          "Por eso no organizo una landing pensando solamente en “secciones bonitas”. Pienso en una conversación. El hero abre esa conversación; los beneficios conectan con el problema; el proceso reduce incertidumbre; las pruebas generan confianza; las preguntas frecuentes resuelven objeciones y el CTA aparece cuando existe suficiente contexto.",
-          "El orden puede cambiar según el negocio. Una consulta médica necesita confianza profesional antes que precio. Un servicio B2B puede necesitar proceso y experiencia. Un ebook puede necesitar mostrar contenido, autor y beneficios antes del checkout. La estructura debe responder a la decisión real, no a una plantilla."
-        ]
-      },
-      {
-        "heading": "3. Habla de beneficios sin esconder lo que realmente entregas",
-        "paragraphs": [
-          "Muchos sitios caen en uno de dos extremos. Algunos hablan únicamente de características: cantidad de sesiones, páginas, módulos o archivos. Otros solo prometen beneficios abstractos. Yo prefiero conectar ambas cosas. Explico qué recibe la persona y por qué eso importa.",
-          "Si ofreces una consultoría de cuatro sesiones, por ejemplo, el dato “cuatro sesiones” es útil, pero no basta. También necesitas explicar qué se trabaja en esas sesiones y qué debería quedar más claro al terminar. Si vendes una landing page, no alcanza con decir “responsive, rápida y moderna”; conviene explicar cómo esas decisiones ayudan a que el visitante entienda la oferta y pueda actuar desde el teléfono.",
-          "Esta combinación también evita exageraciones. Una página puede mejorar claridad, experiencia y medición, pero no puede garantizar ventas por sí sola. El tráfico, el precio, la reputación, la oferta y el seguimiento comercial también influyen."
-        ]
-      },
-      {
-        "heading": "4. Construye confianza con pruebas que tengan contexto",
-        "paragraphs": [
-          "La confianza no se obtiene poniendo cinco estrellas sin explicar de dónde salen. Testimonios, proyectos, resultados, trayectoria, certificaciones, proceso y datos pueden ayudar, pero deben ser verificables y relevantes para la decisión.",
-          "Cuando muestro un proyecto intento explicar qué necesitaba, qué trabajé y qué resultado o aprendizaje existe. Si tengo una cifra, la acompaño con contexto: periodo, inversión o alcance. Si no existe un resultado cuantificable, prefiero mostrar calidad de ejecución antes que inventar una métrica.",
-          "También cuenta la transparencia. Aclarar plazos, qué está incluido, qué depende del cliente o qué no puedes prometer reduce fricción. Una landing no necesita parecer perfecta; necesita transmitir que detrás hay una persona o empresa capaz de cumplir lo que ofrece."
-        ]
-      },
-      {
-        "heading": "5. Diseña el llamado a la acción alrededor del siguiente paso real",
-        "paragraphs": [
-          "El CTA debe representar el paso que de verdad quieres que ocurra. “Comprar ahora” tiene sentido si el visitante puede completar una compra. “Solicitar una llamada” funciona si después existe un proceso de agenda. “Escríbeme por WhatsApp” es útil cuando realmente atiendes ese canal.",
-          "Repetir el mismo CTA varias veces no es un problema. De hecho, puede ser conveniente después de secciones importantes. Lo que suele perjudicar es ofrecer demasiadas acciones principales que compiten entre sí: descargar, llamar, visitar Instagram, abrir cinco servicios, suscribirse y comprar al mismo tiempo.",
-          "Yo defino una acción principal y, cuando hace falta, una secundaria de menor peso. Esto hace que el diseño sea más limpio y que la medición sea mucho más sencilla."
-        ]
-      },
-      {
-        "heading": "6. Pide solo la información que necesitas para continuar",
-        "paragraphs": [
-          "Cada campo adicional en un formulario introduce fricción, pero un formulario demasiado corto también puede generar contactos sin contexto. La cantidad correcta depende de lo que harás después del envío.",
-          "Para un servicio profesional, nombre, correo o teléfono y una breve descripción del proyecto suelen ser una buena base. Si necesitas presupuesto, fecha, ubicación o tipo de servicio para filtrar correctamente, puedes pedirlos siempre que tengan una razón clara.",
-          "Evito solicitar datos sensibles en una landing pública cuando no son necesarios. En sectores como salud o servicios legales, el primer contacto debe pedir lo mínimo y dejar la información sensible para canales y procesos adecuados."
-        ]
-      },
-      {
-        "heading": "7. Velocidad y experiencia móvil forman parte de la conversión",
-        "paragraphs": [
-          "Una página puede tener un copy excelente y perder oportunidades si tarda demasiado, salta mientras carga o es incómoda desde el teléfono. Por eso considero el rendimiento parte del trabajo de conversión, no un detalle técnico separado.",
-          "Optimizo imágenes, reduzco JavaScript innecesario, declaro dimensiones para evitar saltos visuales y procuro que el contenido principal aparezca rápido. También reviso botones, formularios, tamaños de texto, espacios y áreas táctiles en pantallas pequeñas.",
-          "Mobile-first no significa hacer una versión reducida de escritorio. Significa pensar primero en la situación más probable: una persona usando el teléfono, quizá con conexión móvil, que necesita decidir rápido si continúa o se va."
-        ]
-      },
-      {
-        "heading": "8. Mide acciones concretas antes de rediseñar por intuición",
-        "paragraphs": [
-          "Sin medición es fácil culpar al diseño cuando el problema está en otra parte. Como mínimo conviene distinguir visitas, clics principales, envíos de formulario, clics a WhatsApp, llamadas y compras cuando aplique.",
-          "Si muchas personas llegan pero nadie hace clic, revisaría primero mensaje, oferta y confianza. Si hacen clic pero el formulario no se completa, revisaría fricción. Si llegan contactos pero ninguno compra, puede que el problema esté después de la landing, en el proceso comercial o en la calificación.",
-          "Una landing buena no es una pieza que se publica y se olvida. Es una base que permite aprender. Los cambios deberían responder a datos, conversaciones con clientes y objetivos del negocio."
-        ]
-      },
-      {
-        "heading": "9. Una lista práctica antes de publicar",
-        "paragraphs": [
-          "Antes de publicar reviso si el titular explica la oferta, si el CTA principal es evidente, si el contenido responde objeciones, si los testimonios o proyectos tienen contexto, si el formulario funciona y si la versión móvil se puede recorrer sin esfuerzo.",
-          "También compruebo enlaces, metadatos, título SEO, descripción, canonical, imágenes sociales, eventos de analítica, favicon, política de privacidad y que no haya recursos pesados cargando sin necesidad. Son detalles que no siempre se ven, pero forman parte de una implementación profesional.",
-          "Si tu landing cumple estas condiciones, ya tienes una base mucho más útil que una página construida solo alrededor de tendencias visuales. Después toca observar qué ocurre con tráfico real y mejorar desde ahí."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "q": "¿Cuántas secciones debe tener una landing page?",
-        "a": "No existe un número correcto. Debe tener las secciones necesarias para explicar la oferta, resolver objeciones y llevar a una acción sin repetir información."
-      },
-      {
-        "q": "¿Es mejor usar formulario o WhatsApp?",
-        "a": "Depende del proceso comercial. WhatsApp reduce fricción; un formulario puede calificar mejor. En algunos proyectos conviene utilizar ambos con una jerarquía clara."
-      },
-      {
-        "q": "¿Una landing page necesita menú?",
-        "a": "No siempre. Si el objetivo es una campaña o una oferta concreta, un menú amplio puede distraer. En otros casos una navegación mínima ayuda a confianza y accesibilidad."
-      },
-      {
-        "q": "¿Debo poner el precio?",
-        "a": "Si el precio es estable y ayuda a filtrar, mostrarlo puede ser útil. En servicios personalizados puedes usar un precio inicial o explicar qué factores modifican el alcance."
-      },
-      {
-        "q": "¿Una buena landing garantiza clientes?",
-        "a": "No. Puede mejorar claridad, experiencia y medición, pero el resultado también depende de la oferta, tráfico, precio, reputación y seguimiento comercial."
-      }
-    ],
-    "relatedPage": "/landing-pages/para-captar-clientes/",
-    "category": "Conversión",
-    "coverImage": "/assets/images/blog-captar-clientes.svg"
-  },
-  {
     "slug": "landing-page-o-pagina-web-cual-necesita-mi-negocio",
     "title": "Landing page vs. página web: ¿cuál necesita realmente tu negocio?",
     "description": "Comparativa completa entre landing page y sitio web para decidir qué estructura necesitas según tus objetivos, servicios, SEO, campañas y etapa del negocio.",
@@ -205,7 +96,7 @@
         "a": "Una landing con alcance claro suele publicarse antes, pero el plazo depende de contenido, diseño, integraciones y revisiones."
       }
     ],
-    "relatedPage": "/landing-pages/",
+    "relatedPage": "/diseno-web/",
     "relatedLabel": "Explorar mis servicios de landing pages",
     "comparisonRows": [
       [
@@ -229,13 +120,13 @@
   },
   {
     "slug": "cuanto-cuesta-crear-landing-page-profesional",
-    "title": "¿Cuánto cuesta una landing page profesional?",
-    "description": "Diseño landing pages profesionales desde US$250. Te explico qué cambia el precio, qué pedir en el presupuesto y cómo solicitar una cotización.",
+    "title": "Cómo comparar presupuestos de landing pages",
+    "description": "Compara qué incluyen el diseño, la redacción, las integraciones, la publicación y los costos recurrentes antes de elegir una propuesta.",
     "keyword": "Precios de landing pages",
     "published": "2026-08-13",
     "updated": "2026-12-17",
     "readTime": "15 min",
-    "intro": "Diseño landing pages profesionales desde US$250. Ese es el precio inicial de mi servicio, no una tarifa fija para todos los proyectos. El monto final depende de si ya tienes los textos y las imágenes, cuántos idiomas necesitas y qué herramientas debe conectar la página.",
+    "intro": "Si tienes dos cotizaciones para la misma página, compáralas por lo que incluyen, no solo por el total. Te muestro qué pedir por escrito y cómo detectar costos que pueden aparecer más adelante.",
     "sections": [
       {
         "heading": "1. Qué cambia el precio de una landing page",

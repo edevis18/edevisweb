@@ -799,3 +799,41 @@ body small { font-size: 20px !important; line-height: 1.55; }
 .footer-contact-item { display: flex; align-items: flex-start; gap: .5rem; min-width: 0; }
 .footer-contact-item svg { flex: 0 0 20px; margin-top: .23em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; color: var(--primary); }
 .footer-contact-item > span { min-width: 0; overflow-wrap: anywhere; }
+
+/* A short, mobile-first path from the offer to a decision. */
+.intent-grid { grid-template-columns: minmax(0, 1fr); }
+.intent-grid .feature-card { min-height: 0; }
+.intent-grid .feature-card p,
+.intent-grid .project-card p { font-size: 1rem; }
+.intent-grid .text-link { margin-top: .8rem; }
+.personal-hero .hero-copy h1 { max-width: 20ch; font-size: clamp(2.2rem, 5vw, 4.3rem); }
+.home-hero .portrait-frame { max-width: min(420px, 100%); margin-inline: auto; }
+@media (min-width: 720px) {
+  .intent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.contact-grid > *, .field-grid > *, .card-grid > * { min-width: 0; }
+.contact-form input, .contact-form select, .contact-form textarea { min-width: 0; max-width: 100%; }
+.contact-option strong, #whatsapp-examples .feature-card { overflow-wrap: anywhere; }
+#whatsapp-examples .button, .contact-form .button { max-width: 100%; white-space: normal; text-align: center; }
+.about-grid > *, .post-layout > * { min-width: 0; }
+.about-image { width: 100%; }
+.about-image > span { max-width: calc(100% - 1rem); }
+.post-content > section { max-width: 100%; }
+@media (max-width: 720px) {
+  .about-grid, .post-layout { grid-template-columns: minmax(0, 1fr); }
+  .post-content, .post-aside { overflow-wrap: anywhere; }
+  .post-content .button, .post-aside .button { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 390px) {
+  .site-header .header-inner { gap: .3rem; }
+  .site-header .brand { flex: 1 1 auto; min-width: 0; }
+  .site-header .brand img { width: 35px; height: auto; flex-shrink: 0; }
+  .site-header .brand span { min-width: 0; }
+  .site-header .brand strong { white-space: normal; overflow-wrap: anywhere; }
+  .site-header .brand small { display: none; }
+  .site-header .menu-toggle { flex-shrink: 0; }
+}
+@media (max-width: 480px) {
+  .about-copy h1, .post-header h1 { overflow-wrap: anywhere; }
+  .about-copy .button, .post-header .button { max-width: 100%; white-space: normal; text-align: center; }
+}

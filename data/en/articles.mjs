@@ -1,21 +1,4 @@
-export const articles = [
- {
-  es:'que-debe-tener-landing-page-para-captar-clientes',slug:'what-makes-a-landing-page-convert',category:'Conversion',cover:'captar-clientes',
-  title:'What Should a Landing Page Include to Generate Leads?',
-  intro:'A landing page works best when visitors can tell what you offer, why it matters and what to do next. Use this checklist to find the gaps before you send more traffic.',
-  sections:[
-   ['Start with a specific promise','Name the service and the audience in the first screen. A visitor coming from an ad should recognize the same offer without having to read your company history.'],
-   ['Answer questions in buying order','Explain what is included, how it works and who it is for. Follow with an example, proof, common questions and a clear next step.'],
-   ['Connect benefits to deliverables','Rather than saying “more customers,” show what you are building to help: a clear service offer, a well-placed contact form or a direct booking link.'],
-   ['Show evidence with context','Use a relevant project, review or result. Explain the period, campaign or limits behind a number so visitors can interpret it.'],
-   ['Use one primary action','“Request a quote” tells a visitor more than “Learn more.” Repeat the same action where it is useful instead of giving four competing options.'],
-   ['Ask only for what you will use','For a first inquiry, contact details and a short description may be enough. Explain what happens after the person submits.'],
-   ['Test it on a phone','Try the actual buttons, form, keyboard, zoom and load time. Ensure the important content stays readable without waiting for an animation.'],
-   ['Measure actions, not assumptions','Distinguish a click that opens WhatsApp from a conversation that actually starts. Look for form errors and confirm which contacts come in.'],
-   ['Before publishing','Read the page as a first-time visitor. Can you identify the offer, find evidence and complete the action without guessing?']]
-  ,related:'/en/landing-page-design/lead-generation/',action:'See lead generation landing pages'
- },
- {
+export const articles = [ {
   es:'landing-page-o-pagina-web-cual-necesita-mi-negocio',slug:'landing-page-vs-website',category:'Web strategy',cover:'landing-o-web',
   title:'Landing Page vs. Website: Which Does Your Business Need?',
   intro:'Use a landing page when you want visitors to take one action. Use a full website when they need to explore several services, learn about the business or find different kinds of information.',
@@ -30,8 +13,8 @@ export const articles = [
  },
  {
   es:'cuanto-cuesta-crear-landing-page-profesional',slug:'compare-landing-page-quotes',category:'Pricing',cover:'comparar-presupuestos',
-  title:'How Much Does a Professional Landing Page Cost?',
-  intro:'I design professional landing pages starting at US$250. See what affects the price, what a quote should cover and how to request one.',
+  title:'How to Compare Landing Page Quotes',
+  intro:'Compare scope, ownership and recurring costs before choosing a landing page quote.',
   sections:[
    ['Compare the work before design','Ask who defines the offer, organizes the content and prepares the page structure. Ask whether you provide the text and images or the quote includes writing and research.'],
    ['Know what kind of design you are buying','A template can be appropriate when the content is simple. Custom design is more useful when the offer, branding or customer journey needs a tailored layout.'],

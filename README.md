@@ -46,14 +46,14 @@ El caso de éxito de DABAR mantiene el enlace al proyecto y su página interna d
 - `data/navigation.json`: navegación principal y dropdowns.
 - `data/footer.json`: contenido del footer.
 - `data/pages.json`: páginas SEO de landing pages.
-- `data/posts.json`: 3 artículos pilares del blog.
+- `data/posts.json`: guías activas y sus contenidos.
 - `data/portfolio.json`: proyectos y enlaces externos.
 - `data/offerings.json`: cursos gratuitos y servicios adicionales.
 - `data/testimonials.json`: testimonios.
 
-## Blog y SEO
+## Guías y SEO
 
-El blog visible e indexable se mantiene consolidado en tres guías principales. Las URLs antiguas permanecen como redirecciones `noindex,follow` hacia las guías relacionadas.
+Inicio conduce a dos servicios principales, proyectos y cotización. Las guías de comparación y presupuestos tienen un objetivo distinto de las páginas de contratación. Las URLs antiguas se mantienen con un salto HTML inmediato y canónica al recurso equivalente; la salida estática no emite un HTTP 301. En un alojamiento con redirecciones de servidor, se deben aplicar los destinos que define `scripts/build.mjs` y verificar el código HTTP antes de publicar.
 
 ## Generar y validar
 
@@ -82,11 +82,11 @@ sin perder CSS, JavaScript, imágenes o navegación, y también funciona publica
 Spanish URLs remain at the root. English pages are under `/en/`.
 Paired pages share their component markup with Spanish. Translated body copy is
 in `data/en/mirror-copy.json`; English SEO descriptions and routes are in
-`data/en/`. The dedicated English-only design page uses `src/english.mjs`.
+`data/en/`. The web design service at `/diseno-web/` is paired with `/en/web-design/`.
 When Spanish copy changes, add the new English translation to the catalog.
 The build rejects missing translations and the checker compares visual structure
 for every paired route, including the shared icons and image assets.
 The English route inventory names each Spanish counterpart explicitly.
 The build adds reciprocal language tags to matched pages and adds both versions
-to the sitemap. The English website design page has no direct Spanish equivalent.
+to the sitemap. The shared shell emits localized page, breadcrumb and service markup. The pricing offer expresses a starting price, not a flat fee.
 Run `npm run build` and `npm run check` before publishing.

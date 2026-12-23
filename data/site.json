@@ -17,8 +17,7 @@
   "projectsDelivered": 200,
   "social": {
     "instagram": "https://www.instagram.com/edevisr",
-    "facebook": "https://www.facebook.com/edevisr",
-    "behance": "https://www.behance.net/edevis18a165"
+    "facebook": "https://www.facebook.com/edevisr"
   },
   "analyticsId": "G-1L26MF66LZ",
   "theme": {
@@ -30,7 +29,7 @@
     "text": "#201825"
   },
   "footerContact": {
-    "phoneLabel": "+58 04246538309",
+    "phoneLabel": "+58 424 6538309",
     "location": "Cabimas, Venezuela"
   }
 }

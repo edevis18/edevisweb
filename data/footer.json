@@ -6,7 +6,7 @@
       "links": [
         {
           "label": "Desarrollo web",
-          "url": "/#servicios"
+          "url": "/diseno-web/"
         },
         {
           "label": "Landing pages",
@@ -38,7 +38,7 @@
           "url": "/cursos-gratis/"
         },
         {
-          "label": "Blog",
+          "label": "Guías",
           "url": "/blog/"
         }
       ]
