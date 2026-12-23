@@ -1078,5 +1078,7 @@
   "Confirmar disponibilidad: asesoría de software": "Check availability: software consultation",
   "Muestra la duración de la asesoría, el precio orientativo y lo que el cliente debe preparar. Pon el botón junto a esa información.": "Show the consultation length, an indicative price and what the client should prepare. Place the button next to that information.",
   "Mensaje inicial: «Hola, necesito ayuda con [programa o proceso]. ¿Hay disponibilidad el [día] por la [mañana/tarde]?»": "Prefilled message: “Hi, I need help with [software or workflow]. Is there availability on [day] in the [morning/afternoon]?”",
-  "Pide el problema y una fecha aproximada, pero no credenciales ni acceso al sistema. Confirma la cita por un canal acordado.": "Ask for the issue and preferred date, but not login details or system access. Confirm the appointment through an agreed channel."
+  "Pide el problema y una fecha aproximada, pero no credenciales ni acceso al sistema. Confirma la cita por un canal acordado.": "Ask for the issue and preferred date, but not login details or system access. Confirm the appointment through an agreed channel.",
+  "Recibir consultas por WhatsApp": "Get inquiries through WhatsApp",
+  "Ver precios y qué incluyen": "See pricing and what’s included"
 }
