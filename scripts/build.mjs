@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   renderHome,
+  renderWebDesign,
   renderSolutionPage,
   renderBlogIndex,
   renderPost,
@@ -51,27 +52,29 @@ const [cssAsset, jsAsset] = await Promise.all([
 const ctx = { site: { ...site, whatsappUrl: `https://wa.me/${site.whatsappNumber}`, cssAsset, jsAsset, languagePairs }, navigation, footerData, pages, posts, portfolio, testimonials };
 
 const legacyBlogRedirects = {
-  'como-vender-ebook-con-landing-page': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
-  'landing-page-bilingue-cuando-es-necesaria': '/blog/landing-page-o-pagina-web-cual-necesita-mi-negocio/',
+  'que-debe-tener-landing-page-para-captar-clientes': '/landing-pages/para-captar-clientes/',
+  'como-vender-ebook-con-landing-page': '/landing-pages/para-autores-ebooks/',
+  'landing-page-bilingue-cuando-es-necesaria': '/landing-pages/bilingues/',
   'informacion-para-contratar-landing-page': '/blog/cuanto-cuesta-crear-landing-page-profesional/',
-  'landing-page-para-medicos-elementos-imprescindibles': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
+  'landing-page-para-medicos-elementos-imprescindibles': '/landing-pages/para-medicos/',
   'cuanto-tarda-desarrollo-landing-page': '/blog/cuanto-cuesta-crear-landing-page-profesional/',
-  'errores-que-landing-page-no-convierta': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
-  'como-crear-landing-page-para-vender-servicios': '/blog/que-debe-tener-landing-page-para-captar-clientes/',
+  'errores-que-landing-page-no-convierta': '/landing-pages/para-captar-clientes/',
+  'como-crear-landing-page-para-vender-servicios': '/landing-pages/para-vender-servicios/',
   'landing-page-para-whatsapp-estructura-ejemplos': '/landing-pages/para-whatsapp/',
   'ejemplos-landing-pages-para-profesionales': '/blog/landing-page-o-pagina-web-cual-necesita-mi-negocio/'
 };
 
-function legacyRedirectHtml(fromSlug, targetPath) {
-  const fromUrl = `${site.siteUrl}/blog/${fromSlug}/`;
+function legacyRedirectHtml(fromPath, targetPath) {
+  const english = fromPath.startsWith('/en/');
+  const fromUrl = `${site.siteUrl}${fromPath}`;
   const targetUrl = `${site.siteUrl}${targetPath}`;
   return `<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contenido actualizado | Edevis Raga</title>
-<meta name="description" content="Este artículo fue consolidado en una guía más completa y actualizada.">
+<html lang="${english ? 'en' : 'es'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${english ? 'Updated resource' : 'Contenido actualizado'} | Edevis Raga</title>
+<meta name="description" content="${english ? 'This article has been consolidated into an updated resource.' : 'Este artículo se integró en un recurso actualizado.'}">
 <meta name="robots" content="noindex,follow"><link rel="canonical" href="${targetUrl}"><meta http-equiv="refresh" content="0;url=${targetPath}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',url:fromUrl,isPartOf:{'@id':`${site.siteUrl}/#website`}})}</script>
-</head><body><main><h1>Este contenido ahora forma parte de una guía más completa</h1><p>He consolidado este artículo para evitar contenido repetido y mantener una sola guía de mayor valor.</p><p><a href="${targetPath}">Ir a la guía actualizada</a></p></main></body></html>`;
+</head><body><main><h1>${english ? 'This resource has moved' : 'Este contenido cambió de ubicación'}</h1><p><a href="${targetPath}">${english ? 'Open the updated page' : 'Ir al contenido actualizado'}</a></p></main></body></html>`;
 }
 
 function relativePrefix(path) {
@@ -105,6 +108,7 @@ async function writeRoute(path, html) {
 }
 
 await writeRoute('/', renderHome(ctx));
+await writeRoute('/diseno-web/', renderWebDesign(ctx));
 for (const page of pages) await writeRoute(page.path, renderSolutionPage(ctx, page));
 await writeRoute('/precios-landing-page/', renderPricing(ctx));
 await writeRoute('/portafolio/', renderPortfolio(ctx));
@@ -118,7 +122,12 @@ await writeRoute('/servicios-adicionales/', renderAdditionalServicesHub(ctx, off
 for (const service of offerings.services) await writeRoute(`/servicios-adicionales/${service.slug}/`, renderAdditionalService(ctx, service));
 await writeRoute('/blog/', renderBlogIndex(ctx));
 for (const post of posts) await writeRoute(`/blog/${post.slug}/`, renderPost(ctx, post));
-for (const [slug, target] of Object.entries(legacyBlogRedirects)) await writeRoute(`/blog/${slug}/`, legacyRedirectHtml(slug, target));
+for (const [slug, target] of Object.entries(legacyBlogRedirects)) {
+  const source = `/blog/${slug}/`;
+  await writeRoute(source, legacyRedirectHtml(source, target));
+}
+const englishLegacy = '/en/blog/what-makes-a-landing-page-convert/';
+await writeRoute(englishLegacy, legacyRedirectHtml(englishLegacy, '/en/landing-page-design/lead-generation/'));
 await writeRoute('/politica-de-privacidad/', renderLegal(ctx, 'privacy'));
 await writeRoute('/terminos-de-servicio/', renderLegal(ctx, 'terms'));
 await writeRoute('/404.html', render404(ctx));
@@ -129,6 +138,7 @@ for (const page of englishPages) {
 
 const routePaths = [
   '/',
+  '/diseno-web/',
   ...pages.map((page) => page.path),
   '/precios-landing-page/',
   '/portafolio/',

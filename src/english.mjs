@@ -15,11 +15,8 @@ const nav = {
   items: [
     {...link(en,'Home'),mobileOnly:true},
     {...link(en+'#servicios','Services'),children:[
-      link(en+'#servicios','See all services'),link(en+'web-design/','Website design'),link(land,'Landing pages'),
-      link(service+'graphic-design/','Graphic design'),link(service+'paid-advertising/','Paid advertising'),
-      link(service+'digital-marketing/','Digital marketing'),link(service+'music-management/','Music release support'),
-      link(service,'Additional services')]},
-    link(en+'pricing/','Pricing'), link(en+'portfolio/','Portfolio'), link(blog,'Blog'),
+      link(en+'web-design/','Custom websites'),link(land,'Landing pages'),link(land+'whatsapp/','WhatsApp inquiries'),link(service,'Additional services')]},
+    link(en+'pricing/','Pricing'), link(en+'portfolio/','Portfolio'),
     {...link(course,'Free Courses'),children:[link(course,'See all courses'),link(course+'chatgpt/','ChatGPT course'),link(course+'html-basics/','HTML basics course')]},
     link(en+'about/','About')
   ],
@@ -28,8 +25,8 @@ const nav = {
 const foot = {
   summary:'I design and build websites and landing pages for small businesses and professionals. Work directly with me from the first conversation to launch.',
   columns:[
-    {title:'Services',links:[link(en+'#servicios','Web design and development'),link(land,'Landing pages'),link(service+'graphic-design/','Graphic design'),link(service+'digital-marketing/','Digital marketing')]},
-    {title:'Explore',links:[link(en+'about/','About'),link(en+'portfolio/','Portfolio'),link(course,'Free courses'),link(blog,'Blog')]},
+    {title:'Services',links:[link(en+'web-design/','Website design and development'),link(land,'Landing pages'),link(service+'graphic-design/','Graphic design'),link(service+'digital-marketing/','Digital marketing')]},
+    {title:'Explore',links:[link(en+'about/','About'),link(en+'portfolio/','Portfolio'),link(course,'Free courses'),link(blog,'Guides')]},
     {title:'Information',links:[link(en+'contact/','Contact'),link(en+'privacy-policy/','Privacy policy'),link(en+'terms-of-service/','Terms of service')]}
   ]
 };
@@ -72,16 +69,15 @@ function onlyEnglishPage(p,site){
 function refineEnglishPricing(body, site) {
   const heroEnd = '</p></div></section><section class="section"><div class="container pricing-grid">';
   const track = 'data-track="request_quote_click"';
-  const stageg = work.find(project => project.id === 'stageg');
   const scope = '<p>For one offer, with copy and images ready. I design and build the page, make it work on mobile, and publish it with a contact form or WhatsApp button.</p>';
   const next = actions(
     btn(en+'contact/', 'Get a landing page quote', false, track),
-    btn(stageg.target, 'See StageG Photos in Houston', true)
+    btn(en+'case-studies/dabar-ebook-landing-page/', 'Read the DABAR case study', true)
   ).replace('<div class="hero-actions">', '<div class="hero-actions" data-english-pricing-actions>');
   if (!body.includes(heroEnd)) throw new Error('English pricing hero changed');
   return body
     .replace(heroEnd, '</p>'+next+heroEnd.slice(4))
-    .replace('<h1>How Much Does a Professional Landing Page Cost?</h1>', '<h1>Landing Page Pricing and Quotes</h1>')
+    .replace('<h1>How much does a single-offer landing page cost?</h1>', '<h1>Landing Page Pricing and Quotes</h1>')
     .replace('<p>For one main offer, with content ready and a clear next step.</p>', scope)
     .replace('>Request a proposal ', '>Get a landing page quote ')
     .replace('>Tell me about your project ', '>Get a landing page quote ')
@@ -93,7 +89,7 @@ function refineEnglishPricing(body, site) {
 export function renderEnglish(p,site,originalPosts,spanishMarkup,dictionary) {
   const englishSite={...site,language:'en',locale:'en_US',availability:'I work remotely with clients worldwide.'};
   const original=p.post ? originalPosts.find(o=>o.slug===p.post.es) : undefined;
-  const schema=p.post ? [{ '@context':'https://schema.org','@type':'Article',headline:p.title, description:p.intro,inLanguage:'en',datePublished:original?.published, mainEntityOfPage:site.siteUrl+p.path, image:site.siteUrl+img+'blog-'+p.post.cover+'.svg', author:{'@id':site.siteUrl+'/#person'} }] : [];
+  const schema=p.post ? [{ '@context':'https://schema.org','@type':'Article',headline:p.title, description:p.intro,inLanguage:'en',datePublished:original?.published,dateModified:original?.updated,publisher:{'@id':site.siteUrl+'/#person'}, mainEntityOfPage:site.siteUrl+p.path, image:site.siteUrl+img+'blog-'+p.post.cover+'.svg', author:{'@id':site.siteUrl+'/#person'} }] : [];
   let body=p.es ? localizeBody(spanishMarkup,dictionary,languagePairs,p.path) : onlyEnglishPage(p,englishSite);
   if (p.path===en+'pricing/') body=refineEnglishPricing(body,englishSite);
   return shell({site:englishSite,navigation:nav,footerData:foot,title:p.title+' | Edevis Raga',description:p.intro,path:p.path,body,type:p.post?'article':'website',article:original,schema});

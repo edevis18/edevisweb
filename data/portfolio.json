@@ -8,16 +8,8 @@
     "result": "9 ventas confirmadas con una inversión inicial de 40 USD",
     "url": "/casos-de-exito/dabar-landing-page-ebooks/",
     "externalUrl": "https://linktr.ee/dabar_ministerio",
-    "externalLabel": "Visitar DABAR"
-  },
-  {
-    "name": "StageG Photos",
-    "category": "Landing page para servicios de eventos",
-    "summary": "Presentación profesional de servicios de photobooth con propuesta clara, galería visual y contacto directo para contrataciones.",
-    "image": "/assets/images/project-stageg.webp",
-    "imageAlt": "Diseño de landing page para StageG Photos",
-    "result": "Servicio presentado para el mercado de Houston",
-    "url": "/portafolio/#stageg"
+    "externalLabel": "Visitar DABAR",
+    "id": "dabar"
   },
   {
     "name": "Makrisystem",
@@ -27,8 +19,7 @@
     "imageAlt": "Proyecto web corporativo Makrisystem",
     "result": "Propuesta dirigida a empresas de Norteamérica y Europa",
     "url": "/portafolio/#makrisystem",
-    "externalUrl": "https://makrisystem.com/",
-    "externalLabel": "Visitar makrisystem.com"
+    "id": "makrisystem"
   },
   {
     "name": "Futura 104.7 FM",
@@ -39,7 +30,8 @@
     "result": "Experiencia optimizada para audiencia móvil",
     "url": "/portafolio/#futura",
     "externalUrl": "https://futurafm.gob.ve/",
-    "externalLabel": "Visitar futurafm.gob.ve"
+    "externalLabel": "Visitar futurafm.gob.ve",
+    "id": "futura"
   },
   {
     "name": "Vida Activa",
@@ -50,6 +42,7 @@
     "result": "Catálogo visual orientado a conversión",
     "url": "/portafolio/#vida-activa",
     "externalUrl": "https://vidaactiva.click/",
-    "externalLabel": "Visitar vidaactiva.click"
+    "externalLabel": "Visitar vidaactiva.click",
+    "id": "vida-activa"
   }
 ]
